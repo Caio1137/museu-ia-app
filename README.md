@@ -4,7 +4,7 @@ Jogo narrativo do **Museu Gamificado**, eixo **Inteligência Artificial**, do Pr
 
 > Goiânia, 23h58. Um raio atinge o museu e o **Ruído**, uma criatura feita de dados corrompidos, apaga a memória da **IAra**, a guia holográfica. **Nico**, o estagiário do turno da noite, atravessa cinco portais para as eras da computação, conversa com os guardiões de cada época, recupera memórias com fontes históricas e enfrenta o Ruído em duelos de conhecimento.
 
-Cada ação do jogador é enviada à API `museu-ia-api`, que grava tudo em banco de dados para Analytics.
+Cada ação do jogador é enviada à API [`museu-ia-api`](https://github.com/Caio1137/museu-ia-api), que grava tudo em banco de dados para Analytics.
 
 ## O que tem no jogo
 
@@ -78,7 +78,7 @@ Se uma fala for editada e a voz não for gerada de novo, o jogo usa a voz do apa
 
 ## Como executar
 
-Pré-requisitos: Node.js 20 LTS ou superior (testado com o Node 24) e a API rodando (veja o README de `museu-ia-api`).
+Pré-requisitos: Node.js 20 LTS ou superior (testado com o Node 24) e a API rodando (veja o README de [`museu-ia-api`](https://github.com/Caio1137/museu-ia-api)).
 
 ```bash
 npm install
