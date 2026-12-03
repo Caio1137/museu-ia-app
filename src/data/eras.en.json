@@ -1,0 +1,604 @@
+{
+  "versao": 1,
+  "eras": [
+    {
+      "id": "era1",
+      "periodo": 1,
+      "titulo": "Dawn of Computing",
+      "anos": "before 1950",
+      "resumo": "Logic, calculating machines and the first artificial neuron, still on paper.",
+      "fichas": [
+        {
+          "id": "e1-lovelace",
+          "ano": "1843",
+          "titulo": "Ada Lovelace's notes",
+          "texto": "While translating an article about the Analytical Engine, designed by Charles Babbage, Ada Lovelace added notes longer than the article itself. They contain a procedure to compute Bernoulli numbers, considered one of the first programs, and the idea that the machine could handle symbols, not just numbers. She also wrote that the machine would only do what we knew how to order it to do. In 1950, Turing would call this “Lady Lovelace's objection”.",
+          "brasil": false,
+          "eixos": ["SOFTWARE"],
+          "fonte": { "titulo": "MENABREA, L. F.; LOVELACE, A. A. Sketch of the Analytical Engine invented by Charles Babbage. Scientific Memoirs, v. 3, 1843." }
+        },
+        {
+          "id": "e1-boole",
+          "ano": "1854",
+          "titulo": "The algebra of logic",
+          "texto": "In “The Laws of Thought”, George Boole showed that logical reasoning can be written as calculation with only two values: true and false. In 1937, Claude Shannon showed that electrical circuits can perform these calculations, and Boolean algebra became the foundation of every digital computer.",
+          "brasil": false,
+          "eixos": ["HARDWARE"],
+          "fonte": { "titulo": "BOOLE, G. An Investigation of the Laws of Thought. London: Walton and Maberly, 1854." }
+        },
+        {
+          "id": "e1-turing36",
+          "ano": "1936",
+          "titulo": "The Turing machine",
+          "texto": "Alan Turing described an imaginary machine that reads and writes symbols on a tape, following a table of rules. He showed that a single universal machine can imitate any other, as long as it receives its description. The paper defined what it means for a task to be computable, an idea underlying all of computing and AI.",
+          "brasil": false,
+          "eixos": ["SOFTWARE"],
+          "fonte": {
+            "titulo": "TURING, A. M. On computable numbers, with an application to the Entscheidungsproblem. Proceedings of the London Mathematical Society, s2-42, p. 230-265, 1937.",
+            "url": "https://doi.org/10.1112/plms/s2-42.1.230"
+          }
+        },
+        {
+          "id": "e1-mcculloch",
+          "ano": "1943",
+          "titulo": "The first artificial neuron",
+          "texto": "Neurophysiologist Warren McCulloch and logician Walter Pitts proposed a mathematical model of a neuron: it adds up the signals it receives and fires if the sum passes a threshold. By connecting several of these neurons, it is possible to compute logical functions like AND, OR and NOT. It is the seed of today's neural networks.",
+          "brasil": false,
+          "eixos": ["IA"],
+          "fonte": {
+            "titulo": "McCULLOCH, W. S.; PITTS, W. A logical calculus of the ideas immanent in nervous activity. Bulletin of Mathematical Biophysics, v. 5, p. 115-133, 1943.",
+            "url": "https://doi.org/10.1007/BF02478259"
+          }
+        },
+        {
+          "id": "e1-brasil-cartoes",
+          "ano": "1920",
+          "titulo": "Meanwhile, in Brazil: data on punched cards",
+          "texto": "Brazil had no computers or AI research yet. Large volumes of data, such as those of the 1920 Census, were processed with punched-card tabulating machines, the technology Herman Hollerith created for the 1890 United States census. Electronic computing would only arrive in the country in 1957.",
+          "brasil": true,
+          "eixos": ["HARDWARE"],
+          "fonte": { "titulo": "To be confirmed by the team: IBGE historical documentation on the 1920 Census." }
+        }
+      ],
+      "desafio": {
+        "id": "era1-quiz",
+        "tipo": "quiz",
+        "titulo": "Dawn checkpoint",
+        "instrucoes": "Answer 3 questions. Each correct answer is worth 100 points; each hint costs 25.",
+        "perguntas": [
+          {
+            "id": "era1-p1",
+            "enunciado": "What does the McCulloch and Pitts neuron (1943) do?",
+            "alternativas": [
+              "Learns by itself from millions of examples",
+              "Adds up its input signals and fires if they pass a threshold",
+              "Stores images on punched cards",
+              "Translates texts between languages"
+            ],
+            "correta": 1,
+            "dica": "Think of a switch that only turns on when it gets enough stimulus.",
+            "explicacao": "The 1943 model is simple: it adds the inputs, compares them to a threshold and answers 0 or 1. Learning by adjusting weights only came with the Perceptron, in 1958."
+          },
+          {
+            "id": "era1-p2",
+            "enunciado": "Which idea by George Boole lies behind every digital computer?",
+            "alternativas": [
+              "Programmable steam machines",
+              "Deep neural networks",
+              "Writing reasoning as calculation with two values: true and false",
+              "Transmitting data through radio waves"
+            ],
+            "correta": 2,
+            "dica": "IAra in this era can only answer in two ways.",
+            "explicacao": "In 1854, Boole showed that logic can be treated as algebra with two values. Digital circuits and early symbolic AI start from this idea."
+          },
+          {
+            "id": "era1-p3",
+            "enunciado": "While AI was being born on paper, how did Brazil process large volumes of data, such as census data?",
+            "alternativas": [
+              "With punched-card tabulating machines",
+              "With electronic computers made in the country",
+              "With neural networks",
+              "Over the internet"
+            ],
+            "correta": 0,
+            "dica": "The first computer would only arrive in Brazil in 1957.",
+            "explicacao": "Without computers, the country used punched-card tabulators, a technology Herman Hollerith created for the 1890 United States census.",
+            "brasil": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "era2",
+      "periodo": 2,
+      "titulo": "Foundations of Modern Computing",
+      "anos": "1950 to 1970",
+      "resumo": "The Turing Test, the name “artificial intelligence”, the Perceptron and the first chatbot.",
+      "fichas": [
+        {
+          "id": "e2-turing50",
+          "ano": "1950",
+          "titulo": "The imitation game",
+          "texto": "In “Computing Machinery and Intelligence”, Turing swaps the question “can machines think?” for a test: an evaluator chats in writing with a person and a machine without seeing them. If the evaluator cannot tell which is which, the machine passes. The test became known as the Turing Test.",
+          "brasil": false,
+          "eixos": ["IA"],
+          "fonte": {
+            "titulo": "TURING, A. M. Computing machinery and intelligence. Mind, v. 59, n. 236, p. 433-460, 1950.",
+            "url": "https://doi.org/10.1093/mind/LIX.236.433"
+          }
+        },
+        {
+          "id": "e2-dartmouth",
+          "ano": "1956",
+          "titulo": "Dartmouth names AI",
+          "texto": "In 1955, John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon proposed a summer meeting to study “artificial intelligence”, the first time the term appeared. The 1956 workshop at Dartmouth College is considered the birth of the field. Around the same time, the Logic Theorist, by Newell, Simon and Shaw, proved logic theorems.",
+          "brasil": false,
+          "eixos": ["IA"],
+          "fonte": {
+            "titulo": "McCARTHY, J. et al. A proposal for the Dartmouth Summer Research Project on Artificial Intelligence, 1955.",
+            "url": "http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf"
+          }
+        },
+        {
+          "id": "e2-perceptron",
+          "ano": "1958",
+          "titulo": "The Perceptron learns",
+          "texto": "Frank Rosenblatt created an artificial neuron that learns: after each mistake, it adjusts the weights of its inputs. The Perceptron could separate classes that can be divided by a straight line. In 1969, Marvin Minsky and Seymour Papert showed that it cannot solve XOR (“one or the other, but not both”), and neural network research cooled down.",
+          "brasil": false,
+          "eixos": ["IA"],
+          "fonte": {
+            "titulo": "ROSENBLATT, F. The perceptron: a probabilistic model for information storage and organization in the brain. Psychological Review, v. 65, n. 6, p. 386-408, 1958.",
+            "url": "https://doi.org/10.1037/h0042519"
+          }
+        },
+        {
+          "id": "e2-eliza",
+          "ano": "1966",
+          "titulo": "ELIZA, the first famous chatbot",
+          "texto": "Joseph Weizenbaum, at MIT, created a program that imitated a psychotherapist: it looked for keywords in the user's sentence and turned it back into a question. Many people believed ELIZA understood what it read, which worried its own author and became a warning that still applies to chatbots today.",
+          "brasil": false,
+          "eixos": ["IA", "SOFTWARE"],
+          "fonte": {
+            "titulo": "WEIZENBAUM, J. ELIZA: a computer program for the study of natural language communication between man and machine. Communications of the ACM, v. 9, n. 1, p. 36-45, 1966.",
+            "url": "https://doi.org/10.1145/365153.365168"
+          }
+        },
+        {
+          "id": "e2-brasil-zezinho",
+          "ano": "1957 and 1961",
+          "titulo": "Meanwhile, in Brazil: the first computers",
+          "texto": "In 1957, the first computer arrived in the country, a UNIVAC-120 bought by the São Paulo state government. In 1961, students at the Aeronautics Institute of Technology (ITA) built Zezinho, an experimental computer made in Brazil.",
+          "brasil": true,
+          "eixos": ["HARDWARE"],
+          "fonte": { "titulo": "To be confirmed by the team: ITA history and records about the UNIVAC-120 in São Paulo." }
+        },
+        {
+          "id": "e2-brasil-newton",
+          "ano": "1963",
+          "titulo": "Meanwhile, in Brazil: a logic that accepts contradictions",
+          "texto": "Brazilian mathematician Newton da Costa formulated paraconsistent logic, which allows reasoning with contradictory information without concluding that everything is true. Decades later, Brazilian researchers applied these logics to AI and robotics systems that must handle conflicting data.",
+          "brasil": true,
+          "eixos": ["IA"],
+          "fonte": { "titulo": "DA COSTA, N. C. A. Sistemas formais inconsistentes. Thesis - Universidade Federal do Paraná, 1963." }
+        }
+      ],
+      "desafio": {
+        "id": "era2-quiz",
+        "tipo": "quiz",
+        "titulo": "Foundations checkpoint",
+        "instrucoes": "Answer 3 questions. Each correct answer is worth 100 points; each hint costs 25.",
+        "perguntas": [
+          {
+            "id": "era2-p1",
+            "enunciado": "What does the Turing Test evaluate?",
+            "alternativas": [
+              "A computer's calculation speed",
+              "Whether the machine is conscious",
+              "How much memory the computer has",
+              "Whether an evaluator can tell the machine from a person in a text conversation"
+            ],
+            "correta": 3,
+            "dica": "Turing swapped the question “can machines think?” for a game.",
+            "explicacao": "In the 1950 imitation game, an evaluator chats by text and tries to find out which one is the machine. Turing avoided defining “thinking” and proposed an observable test."
+          },
+          {
+            "id": "era2-p2",
+            "enunciado": "Why did the book “Perceptrons” (1969) cool down neural network research?",
+            "alternativas": [
+              "It proved computers will never be able to learn",
+              "It showed a single-layer perceptron cannot solve problems like XOR",
+              "It banned research on artificial neurons",
+              "It showed the Perceptron used too much energy"
+            ],
+            "correta": 1,
+            "dica": "The problem has to do with separating points using a single straight line.",
+            "explicacao": "Minsky and Papert proved that a single-layer perceptron only separates classes that a straight line can divide. XOR is not like that. The book helped cool neural network research for more than a decade."
+          },
+          {
+            "id": "era2-p3",
+            "enunciado": "Which experimental computer did ITA students build in 1961?",
+            "alternativas": ["Patinho Feio", "UNIVAC-120", "Zezinho", "Cobra 530"],
+            "correta": 2,
+            "dica": "Its name is an affectionate Brazilian nickname.",
+            "explicacao": "Zezinho was built at ITA in 1961. The UNIVAC-120 (1957) was imported by the São Paulo government, and the Patinho Feio only came in 1972, at the University of São Paulo.",
+            "brasil": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "era3",
+      "periodo": 3,
+      "titulo": "Expansion of Computing",
+      "anos": "1970 to 1990",
+      "resumo": "Expert systems, AI winters and the return of neural networks with backpropagation.",
+      "fichas": [
+        {
+          "id": "e3-especialistas",
+          "ano": "1970 to 1980",
+          "titulo": "Expert systems",
+          "texto": "Programs like MYCIN, created at Stanford in the 1970s, stored the knowledge of specialists in hundreds of IF-THEN rules to recommend treatments for infections. In 1980, XCON began configuring computer orders at the company DEC and showed that AI could make a profit.",
+          "brasil": false,
+          "eixos": ["IA"],
+          "fonte": { "titulo": "BUCHANAN, B. G.; SHORTLIFFE, E. H. Rule-Based Expert Systems: the MYCIN experiments of the Stanford Heuristic Programming Project. Reading: Addison-Wesley, 1984." }
+        },
+        {
+          "id": "e3-invernos",
+          "ano": "1973 and 1987",
+          "titulo": "The AI winters",
+          "texto": "Exaggerated promises and limited results led to funding cuts twice: after the 1973 Lighthill Report in the United Kingdom, and with the collapse of the LISP machine market in the late 1980s. These periods of disbelief became known as AI winters.",
+          "brasil": false,
+          "eixos": ["IA"],
+          "fonte": { "titulo": "LIGHTHILL, J. Artificial Intelligence: a general survey. London: Science Research Council, 1973." }
+        },
+        {
+          "id": "e3-prolog",
+          "ano": "1972 and 1982",
+          "titulo": "Programming with logic",
+          "texto": "The Prolog language, created in France in 1972 by Alain Colmerauer and his team, lets you program by describing facts and logical rules, and the computer deduces the answers. In 1982, Japan launched the Fifth Generation Computer Systems project, which bet on logic machines for AI.",
+          "brasil": false,
+          "eixos": ["SOFTWARE", "IA"],
+          "fonte": { "titulo": "COLMERAUER, A.; ROUSSEL, P. The birth of Prolog. In: History of Programming Languages II. New York: ACM, 1996." }
+        },
+        {
+          "id": "e3-backprop",
+          "ano": "1986",
+          "titulo": "Backpropagation solves XOR",
+          "texto": "David Rumelhart, Geoffrey Hinton and Ronald Williams popularized an efficient method to compute how much each weight of a network with hidden layers should change. With hidden layers, the network finally solves XOR. In 1989, Yann LeCun used convolutional networks trained this way to read handwritten postal codes in the United States.",
+          "brasil": false,
+          "eixos": ["IA"],
+          "fonte": {
+            "titulo": "RUMELHART, D. E.; HINTON, G. E.; WILLIAMS, R. J. Learning representations by back-propagating errors. Nature, v. 323, p. 533-536, 1986.",
+            "url": "https://doi.org/10.1038/323533a0"
+          }
+        },
+        {
+          "id": "e3-brasil-patinho",
+          "ano": "1972 and 1978",
+          "titulo": "Meanwhile, in Brazil: Patinho Feio and the SBC",
+          "texto": "In 1972, the Polytechnic School of the University of São Paulo presented the Patinho Feio (“Ugly Duckling”), a minicomputer designed and built in the country. In 1978, the Brazilian Computer Society (SBC) was founded; to this day it brings researchers together and organizes events in the field, including on artificial intelligence.",
+          "brasil": true,
+          "eixos": ["HARDWARE"],
+          "fonte": { "titulo": "To be confirmed by the team: history of Poli-USP and of the Brazilian Computer Society." }
+        },
+        {
+          "id": "e3-brasil-lei",
+          "ano": "1984",
+          "titulo": "Meanwhile, in Brazil: a protected market",
+          "texto": "The Informatics Law (Law 7,232/1984) restricted computer imports to encourage national manufacturers. In the 1980s, Brazilian AI researchers also began meeting at the Brazilian Symposium on Artificial Intelligence (SBIA).",
+          "brasil": true,
+          "eixos": ["HARDWARE", "IA"],
+          "fonte": {
+            "titulo": "BRASIL. Lei nº 7.232, de 29 de outubro de 1984. Dispõe sobre a Política Nacional de Informática.",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l7232.htm"
+          }
+        }
+      ],
+      "desafio": {
+        "id": "era3-quiz",
+        "tipo": "quiz",
+        "titulo": "Expansion checkpoint",
+        "instrucoes": "Answer 3 questions. Each correct answer is worth 100 points; each hint costs 25.",
+        "perguntas": [
+          {
+            "id": "era3-p1",
+            "enunciado": "How did an expert system like MYCIN make decisions?",
+            "alternativas": [
+              "By training a neural network on millions of images",
+              "By searching for answers on the internet",
+              "By applying IF-THEN rules written from specialists' knowledge",
+              "By drawing random answers"
+            ],
+            "correta": 2,
+            "dica": "Notice how IAra talks in this room.",
+            "explicacao": "Expert systems stored the knowledge of doctors, engineers and other specialists in IF-THEN rules. They worked well in narrow domains, but were costly to maintain and did not learn on their own."
+          },
+          {
+            "id": "era3-p2",
+            "enunciado": "What was an “AI winter”?",
+            "alternativas": [
+              "An AI conference held in winter",
+              "A hardware failure caused by the cold",
+              "The name of an expert system",
+              "A period of funding cuts and disbelief after unfulfilled promises"
+            ],
+            "correta": 3,
+            "dica": "It has to do with money and expectations.",
+            "explicacao": "There were two big winters: after the Lighthill Report (1973) and with the collapse of the LISP machine market in the late 1980s."
+          },
+          {
+            "id": "era3-p3",
+            "enunciado": "What did Brazil's 1984 Informatics Law do?",
+            "alternativas": [
+              "It created a protected market to encourage the national computer industry",
+              "It banned the import of any software",
+              "It created the first computing college",
+              "It regulated the use of artificial intelligence"
+            ],
+            "correta": 0,
+            "dica": "The goal was to strengthen Brazilian manufacturers.",
+            "explicacao": "Law 7,232/1984 restricted imports to strengthen national manufacturers. The topic is still debated: it protected local industry, but made technology more expensive and slower to arrive.",
+            "brasil": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "era4",
+      "periodo": 4,
+      "titulo": "Internet and Connectivity",
+      "anos": "1990 to 2010",
+      "resumo": "Deep Blue, learning from web data, CAPTCHA and the first self-driving cars.",
+      "fichas": [
+        {
+          "id": "e4-deepblue",
+          "ano": "1997",
+          "titulo": "Deep Blue beats Kasparov",
+          "texto": "IBM's Deep Blue computer defeated world chess champion Garry Kasparov in a six-game match. It explored the tree of moves with search and alpha-beta pruning and used dedicated chips to evaluate around 200 million positions per second.",
+          "brasil": false,
+          "eixos": ["IA", "HARDWARE"],
+          "fonte": {
+            "titulo": "CAMPBELL, M.; HOANE, A. J.; HSU, F. Deep Blue. Artificial Intelligence, v. 134, n. 1-2, p. 57-83, 2002.",
+            "url": "https://doi.org/10.1016/S0004-3702(01)00129-1"
+          }
+        },
+        {
+          "id": "e4-dados",
+          "ano": "1995 to 2002",
+          "titulo": "Learning from data",
+          "texto": "AI traded handwritten rules for statistics. Support vector machines (1995) learned to separate categories, Google's PageRank (1998) ranked the web by the links between pages, and Bayesian filters (2002) learned to recognize spam from examples.",
+          "brasil": false,
+          "eixos": ["IA", "SEGURANCA"],
+          "fonte": {
+            "titulo": "CORTES, C.; VAPNIK, V. Support-vector networks. Machine Learning, v. 20, p. 273-297, 1995.",
+            "url": "https://doi.org/10.1007/BF00994018"
+          }
+        },
+        {
+          "id": "e4-captcha",
+          "ano": "2000 to 2003",
+          "titulo": "CAPTCHA: the reverse Turing test",
+          "texto": "To keep bots off the web, researchers at Carnegie Mellon University created challenges that are easy for people and hard for machines. The name stands for “Completely Automated Public Turing test to tell Computers and Humans Apart”.",
+          "brasil": false,
+          "eixos": ["SEGURANCA", "IA"],
+          "fonte": { "titulo": "VON AHN, L. et al. CAPTCHA: using hard AI problems for security. In: EUROCRYPT 2003. Berlin: Springer, 2003." }
+        },
+        {
+          "id": "e4-stanley",
+          "ano": "2005 and 2009",
+          "titulo": "Driverless cars and millions of images",
+          "texto": "In 2005, Stanford University's car Stanley won the DARPA Grand Challenge by driving about 212 km through the desert with no driver. In 2009, Fei-Fei Li's team published ImageNet, a database of millions of labeled images that would fuel the next revolution.",
+          "brasil": false,
+          "eixos": ["IA"],
+          "fonte": { "titulo": "DENG, J. et al. ImageNet: a large-scale hierarchical image database. In: IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2009." }
+        },
+        {
+          "id": "e4-brasil-nilc",
+          "ano": "1993",
+          "titulo": "Meanwhile, in Brazil: Portuguese for machines",
+          "texto": "At the University of São Paulo in São Carlos, NILC, the Interinstitutional Center for Computational Linguistics, was created to make computers process Portuguese in tasks such as grammar checking and translation.",
+          "brasil": true,
+          "eixos": ["IA", "SOFTWARE"],
+          "fonte": { "titulo": "To be confirmed by the team: NILC (ICMC-USP) institutional page." }
+        },
+        {
+          "id": "e4-brasil-urna",
+          "ano": "1996",
+          "titulo": "Meanwhile, in Brazil: the electronic ballot box",
+          "texto": "In the 1996 municipal elections, Brazil used electronic ballot boxes for the first time. It is not AI, but it is a national computerization milestone, linked to the museum's Hardware and Security wings.",
+          "brasil": true,
+          "eixos": ["HARDWARE", "SEGURANCA"],
+          "fonte": { "titulo": "To be confirmed by the team: history of the electronic ballot box on the Superior Electoral Court (TSE) website." }
+        }
+      ],
+      "desafio": {
+        "id": "era4-quiz",
+        "tipo": "quiz",
+        "titulo": "Internet checkpoint",
+        "instrucoes": "Answer 3 questions. Each correct answer is worth 100 points; each hint costs 25.",
+        "perguntas": [
+          {
+            "id": "era4-p1",
+            "enunciado": "Besides dedicated chips, which technique helped Deep Blue analyze so many moves?",
+            "alternativas": [
+              "A large language model",
+              "Tree search with alpha-beta pruning",
+              "Rules written by Kasparov himself",
+              "Random moves"
+            ],
+            "correta": 1,
+            "dica": "Think about cutting branches of a tree that will not change the decision.",
+            "explicacao": "Alpha-beta pruning discards branches of the move tree that cannot change the final choice. Combined with dedicated chips, it allowed evaluating about 200 million positions per second."
+          },
+          {
+            "id": "era4-p2",
+            "enunciado": "What is a CAPTCHA for?",
+            "alternativas": [
+              "Speeding up page loading",
+              "Encrypting passwords",
+              "Telling people apart from automated programs on the web",
+              "Translating websites automatically"
+            ],
+            "correta": 2,
+            "dica": "Its name mentions the Turing test.",
+            "explicacao": "CAPTCHA is a reverse Turing test: the machine applies it, and the goal is to prove you are human. It is a bridge between AI and Security."
+          },
+          {
+            "id": "era4-p3",
+            "enunciado": "In 1996, Brazil used for the first time in elections...",
+            "alternativas": [
+              "Online voting",
+              "Electronic ballot boxes",
+              "Facial recognition of voters",
+              "Ballots with barcodes"
+            ],
+            "correta": 1,
+            "dica": "It is still used all over the country.",
+            "explicacao": "Electronic ballot boxes debuted in the 1996 municipal elections. They are not AI, but they show Brazil computerizing a national process while the web was spreading.",
+            "brasil": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "era5",
+      "periodo": 5,
+      "titulo": "Digital Era and Artificial Intelligence",
+      "anos": "2010 to today",
+      "resumo": "Deep learning on GPUs, AlphaGo, Transformers, generative AI and the first AI laws.",
+      "fichas": [
+        {
+          "id": "e5-alexnet",
+          "ano": "2012",
+          "titulo": "AlexNet and GPUs",
+          "texto": "A deep neural network trained on graphics cards (GPUs) won the ImageNet competition by a wide margin. The result showed that lots of data, networks with many layers and parallel hardware worked together, and it started the deep learning era.",
+          "brasil": false,
+          "eixos": ["IA", "HARDWARE"],
+          "fonte": { "titulo": "KRIZHEVSKY, A.; SUTSKEVER, I.; HINTON, G. E. ImageNet classification with deep convolutional neural networks. In: Advances in Neural Information Processing Systems 25 (NIPS), 2012." }
+        },
+        {
+          "id": "e5-alphago",
+          "ano": "2016",
+          "titulo": "AlphaGo",
+          "texto": "DeepMind's AlphaGo beat Lee Sedol, one of the best Go players in the world, 4 to 1. Go has too many positions for an exhaustive search; AlphaGo combined neural networks with Monte Carlo tree search.",
+          "brasil": false,
+          "eixos": ["IA"],
+          "fonte": {
+            "titulo": "SILVER, D. et al. Mastering the game of Go with deep neural networks and tree search. Nature, v. 529, p. 484-489, 2016.",
+            "url": "https://doi.org/10.1038/nature16961"
+          }
+        },
+        {
+          "id": "e5-transformer",
+          "ano": "2017 to 2022",
+          "titulo": "Transformers and generative AI",
+          "texto": "The paper “Attention Is All You Need” (2017) introduced the Transformer, an architecture that processes the words of a text in parallel using attention. It is the basis of the large language models that, starting with ChatGPT (2022), made generative AI popular.",
+          "brasil": false,
+          "eixos": ["IA", "SOFTWARE"],
+          "fonte": {
+            "titulo": "VASWANI, A. et al. Attention is all you need. In: Advances in Neural Information Processing Systems 30 (NIPS), 2017.",
+            "url": "https://arxiv.org/abs/1706.03762"
+          }
+        },
+        {
+          "id": "e5-ciencia",
+          "ano": "2020 to 2024",
+          "titulo": "Science, prizes and rules",
+          "texto": "AlphaFold 2 (2020) predicted protein structures with unprecedented accuracy. In 2024, the Nobel Prize in Chemistry honored Demis Hassabis and John Jumper for this work, together with David Baker, and the Nobel Prize in Physics honored John Hopfield and Geoffrey Hinton for foundations of neural networks. That same year, the European Union approved the AI Act, the first broad law on AI.",
+          "brasil": false,
+          "eixos": ["IA"],
+          "fonte": {
+            "titulo": "THE NOBEL PRIZE. The Nobel Prize in Chemistry 2024. Nobel Prize Outreach, 2024.",
+            "url": "https://www.nobelprize.org/prizes/chemistry/2024/summary/"
+          }
+        },
+        {
+          "id": "e5-brasil-lgpd",
+          "ano": "2018",
+          "titulo": "Meanwhile, in Brazil: personal data and AI in the courts",
+          "texto": "The General Data Protection Law (Law 13,709/2018) set rules for using personal data, the basis for any AI that uses people's data. That same year, Brazil's Supreme Federal Court announced Victor, an AI tool developed with the University of Brasília to help sort court cases.",
+          "brasil": true,
+          "eixos": ["IA", "SEGURANCA"],
+          "fonte": {
+            "titulo": "BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD).",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+          }
+        },
+        {
+          "id": "e5-brasil-estrategia",
+          "ano": "2021 to 2024",
+          "titulo": "Meanwhile, in Brazil: strategy and legal framework",
+          "texto": "Brazil published its Brazilian Artificial Intelligence Strategy (EBIA) in 2021. In 2024, the Senate approved Bill 2338/2023, a proposed legal framework for AI, and the government launched the Brazilian Artificial Intelligence Plan (PBIA). Language models trained for Portuguese, such as Sabiá, show national research in the field.",
+          "brasil": true,
+          "eixos": ["IA"],
+          "fonte": { "titulo": "SENADO FEDERAL. Projeto de Lei nº 2338, de 2023. Dispõe sobre o uso da Inteligência Artificial." }
+        }
+      ],
+      "desafio": {
+        "id": "era5-quiz",
+        "tipo": "quiz",
+        "titulo": "AI Era checkpoint",
+        "instrucoes": "Answer 3 questions. Each correct answer is worth 100 points; each hint costs 25.",
+        "perguntas": [
+          {
+            "id": "era5-p1",
+            "enunciado": "What made the deep learning leap of 2012 possible?",
+            "alternativas": [
+              "The invention of the Perceptron",
+              "IF-THEN rules written by specialists",
+              "The end of dial-up internet",
+              "Deep networks trained on GPUs with large databases such as ImageNet"
+            ],
+            "correta": 3,
+            "dica": "Three ingredients: data, layers and a type of computer card.",
+            "explicacao": "AlexNet combined lots of labeled data, networks with many layers and GPUs. Note that the training method, backpropagation, was from 1986: the leap came from data and hardware."
+          },
+          {
+            "id": "era5-p2",
+            "enunciado": "What is the Transformer, introduced in 2017?",
+            "alternativas": [
+              "A neural network architecture based on attention, the basis of large language models",
+              "A shape-shifting robot",
+              "A type of graphics card",
+              "An internet security protocol"
+            ],
+            "correta": 0,
+            "dica": "The paper's title says “attention is all you need”.",
+            "explicacao": "The Transformer looks at all the words of a text at once and computes which ones matter for each word. That made it possible to train huge models in parallel, like the ones that came after ChatGPT."
+          },
+          {
+            "id": "era5-p3",
+            "enunciado": "Which 2018 Brazilian law regulates the use of personal data, including by AI systems?",
+            "alternativas": [
+              "Informatics Law",
+              "Brazilian Internet Civil Rights Framework",
+              "General Data Protection Law (LGPD)",
+              "Software Law"
+            ],
+            "correta": 2,
+            "dica": "Its acronym has four letters.",
+            "explicacao": "The LGPD (Law 13,709/2018) defines how personal data can be collected and used. AI systems that use people's data must follow it. That is why this game never asks for your name.",
+            "brasil": true
+          }
+        ]
+      }
+    }
+  ],
+  "final": {
+    "id": "final-linha-do-tempo",
+    "tipo": "ordenacao",
+    "titulo": "Timeline of memory",
+    "instrucoes": "Put IAra's memory fragments in order, from the oldest (top) to the most recent. Use the arrows to move each card.",
+    "itens": [
+      { "id": "lt-boole", "ano": 1854, "titulo": "Boole writes logic as algebra" },
+      { "id": "lt-mcculloch", "ano": 1943, "titulo": "McCulloch and Pitts propose the artificial neuron" },
+      { "id": "lt-dartmouth", "ano": 1956, "titulo": "Dartmouth conference names AI" },
+      { "id": "lt-patinho", "ano": 1972, "titulo": "Patinho Feio is presented at USP", "brasil": true },
+      { "id": "lt-backprop", "ano": 1986, "titulo": "Backpropagation popularizes networks with hidden layers" },
+      { "id": "lt-deepblue", "ano": 1997, "titulo": "Deep Blue beats Kasparov at chess" },
+      { "id": "lt-transformer", "ano": 2017, "titulo": "The Transformer architecture appears" },
+      { "id": "lt-lgpd", "ano": 2018, "titulo": "Brazil approves the LGPD", "brasil": true }
+    ]
+  }
+}

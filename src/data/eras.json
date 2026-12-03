@@ -1,0 +1,777 @@
+{
+  "versao": 1,
+  "eras": [
+    {
+      "id": "era1",
+      "periodo": 1,
+      "titulo": "Primórdios da Computação",
+      "anos": "antes de 1950",
+      "resumo": "Lógica, máquinas de calcular e o primeiro neurônio artificial, ainda no papel.",
+      "fichas": [
+        {
+          "id": "e1-lovelace",
+          "ano": "1843",
+          "titulo": "As notas de Ada Lovelace",
+          "texto": "Ao traduzir um artigo sobre a Máquina Analítica, projetada por Charles Babbage, Ada Lovelace acrescentou notas mais longas que o próprio texto. Nelas está um procedimento para calcular números de Bernoulli, considerado um dos primeiros programas, e a ideia de que a máquina poderia manipular símbolos, não só números. Ela também escreveu que a máquina só faria o que soubéssemos mandá-la fazer. Em 1950, Turing chamaria isso de “objeção de Lady Lovelace”.",
+          "brasil": false,
+          "eixos": [
+            "SOFTWARE"
+          ],
+          "fonte": {
+            "titulo": "MENABREA, L. F.; LOVELACE, A. A. Sketch of the Analytical Engine invented by Charles Babbage. Scientific Memoirs, v. 3, 1843."
+          },
+          "revisado": false
+        },
+        {
+          "id": "e1-boole",
+          "ano": "1854",
+          "titulo": "A álgebra da lógica",
+          "texto": "Em “As Leis do Pensamento”, George Boole mostrou que o raciocínio lógico pode ser escrito como cálculo com apenas dois valores: verdadeiro e falso. Em 1937, Claude Shannon mostrou que circuitos elétricos podem fazer essas contas, e a álgebra de Boole virou a base de todo computador digital.",
+          "brasil": false,
+          "eixos": [
+            "HARDWARE"
+          ],
+          "fonte": {
+            "titulo": "BOOLE, G. An Investigation of the Laws of Thought. Londres: Walton and Maberly, 1854."
+          },
+          "revisado": false
+        },
+        {
+          "id": "e1-turing36",
+          "ano": "1936",
+          "titulo": "A máquina de Turing",
+          "texto": "Alan Turing descreveu uma máquina imaginária que lê e escreve símbolos numa fita, seguindo uma tabela de regras. Ele mostrou que uma única máquina universal pode imitar qualquer outra, desde que receba a descrição dela. O artigo definiu o que significa uma tarefa ser computável, ideia que sustenta toda a computação e a IA.",
+          "brasil": false,
+          "eixos": [
+            "SOFTWARE"
+          ],
+          "fonte": {
+            "titulo": "TURING, A. M. On computable numbers, with an application to the Entscheidungsproblem. Proceedings of the London Mathematical Society, s2-42, p. 230-265, 1937.",
+            "url": "https://doi.org/10.1112/plms/s2-42.1.230"
+          },
+          "revisado": false
+        },
+        {
+          "id": "e1-mcculloch",
+          "ano": "1943",
+          "titulo": "O primeiro neurônio artificial",
+          "texto": "O neurofisiologista Warren McCulloch e o lógico Walter Pitts propuseram um modelo matemático de neurônio: ele soma os sinais que recebe e dispara se a soma passar de um limiar. Ligando vários desses neurônios, é possível calcular funções lógicas como E, OU e NÃO. É a semente das redes neurais atuais.",
+          "brasil": false,
+          "eixos": [
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "McCULLOCH, W. S.; PITTS, W. A logical calculus of the ideas immanent in nervous activity. Bulletin of Mathematical Biophysics, v. 5, p. 115-133, 1943.",
+            "url": "https://doi.org/10.1007/BF02478259"
+          },
+          "revisado": false
+        },
+        {
+          "id": "e1-brasil-cartoes",
+          "ano": "1920",
+          "titulo": "Enquanto isso, no Brasil: dados em cartões perfurados",
+          "texto": "O Brasil ainda não tinha computadores nem pesquisa em IA. Grandes volumes de dados, como os do Recenseamento de 1920, eram apurados com máquinas tabuladoras de cartões perfurados, a tecnologia que Herman Hollerith criou para o censo dos Estados Unidos de 1890. A computação eletrônica só chegaria ao país em 1957.",
+          "brasil": true,
+          "eixos": [
+            "HARDWARE"
+          ],
+          "fonte": {
+            "titulo": "A confirmar pelo grupo: documentação histórica do IBGE sobre o Recenseamento de 1920."
+          },
+          "revisado": false,
+          "verificar": "Confirmar o uso de tabuladoras Hollerith no censo de 1920."
+        }
+      ],
+      "desafio": {
+        "id": "era1-quiz",
+        "tipo": "quiz",
+        "titulo": "Checkpoint dos Primórdios",
+        "instrucoes": "Responda às 3 perguntas. Cada acerto vale 100 pontos; cada dica custa 25.",
+        "perguntas": [
+          {
+            "id": "era1-p1",
+            "enunciado": "O que o neurônio de McCulloch e Pitts (1943) faz?",
+            "alternativas": [
+              "Aprende sozinho com milhões de exemplos",
+              "Soma os sinais de entrada e dispara se passar de um limiar",
+              "Guarda imagens em cartões perfurados",
+              "Traduz textos entre idiomas"
+            ],
+            "correta": 1,
+            "dica": "Pense num interruptor que só liga quando recebe estímulo suficiente.",
+            "explicacao": "O modelo de 1943 é simples: soma as entradas, compara com um limiar e responde 0 ou 1. Aprender ajustando pesos só viria com o Perceptron, em 1958."
+          },
+          {
+            "id": "era1-p2",
+            "enunciado": "Qual ideia de George Boole está por trás de todo computador digital?",
+            "alternativas": [
+              "Máquinas a vapor programáveis",
+              "Redes neurais profundas",
+              "Escrever o raciocínio como cálculo com dois valores: verdadeiro e falso",
+              "Transmitir dados por ondas de rádio"
+            ],
+            "correta": 2,
+            "dica": "A IAra desta era só consegue responder de duas formas.",
+            "explicacao": "Em 1854, Boole mostrou que a lógica pode ser tratada como álgebra com dois valores. Os circuitos digitais e a primeira IA simbólica partem dessa ideia."
+          },
+          {
+            "id": "era1-p3",
+            "enunciado": "Enquanto a IA nascia no papel, como o Brasil apurava grandes volumes de dados, como os do censo?",
+            "alternativas": [
+              "Com máquinas tabuladoras de cartões perfurados",
+              "Com computadores eletrônicos fabricados no país",
+              "Com redes neurais",
+              "Pela internet"
+            ],
+            "correta": 0,
+            "dica": "O primeiro computador só chegaria ao Brasil em 1957.",
+            "explicacao": "Sem computadores, o país usava tabuladoras de cartões perfurados, tecnologia criada por Herman Hollerith para o censo dos Estados Unidos de 1890.",
+            "brasil": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "era2",
+      "periodo": 2,
+      "titulo": "Fundação da Computação Moderna",
+      "anos": "1950 a 1970",
+      "resumo": "O Teste de Turing, o nome “inteligência artificial”, o Perceptron e a primeira chatbot.",
+      "fichas": [
+        {
+          "id": "e2-turing50",
+          "ano": "1950",
+          "titulo": "O jogo da imitação",
+          "texto": "No artigo “Computing Machinery and Intelligence”, Turing troca a pergunta “as máquinas podem pensar?” por um teste: um avaliador conversa por escrito com uma pessoa e com uma máquina, sem vê-las. Se não conseguir distinguir qual é qual, a máquina passa. O teste ficou conhecido como Teste de Turing.",
+          "brasil": false,
+          "eixos": [
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "TURING, A. M. Computing machinery and intelligence. Mind, v. 59, n. 236, p. 433-460, 1950.",
+            "url": "https://doi.org/10.1093/mind/LIX.236.433"
+          },
+          "revisado": false
+        },
+        {
+          "id": "e2-dartmouth",
+          "ano": "1956",
+          "titulo": "Dartmouth dá nome à IA",
+          "texto": "Em 1955, John McCarthy, Marvin Minsky, Nathaniel Rochester e Claude Shannon propuseram um encontro de verão para estudar a “inteligência artificial”, primeira vez que o termo apareceu. O workshop de 1956, no Dartmouth College, é considerado o nascimento da área. Na mesma época, o Logic Theorist, de Newell, Simon e Shaw, provava teoremas de lógica.",
+          "brasil": false,
+          "eixos": [
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "McCARTHY, J. et al. A proposal for the Dartmouth Summer Research Project on Artificial Intelligence, 1955.",
+            "url": "http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf"
+          },
+          "revisado": false
+        },
+        {
+          "id": "e2-perceptron",
+          "ano": "1958",
+          "titulo": "O Perceptron aprende",
+          "texto": "Frank Rosenblatt criou um neurônio artificial que aprende: a cada erro, ajusta os pesos das entradas. O Perceptron separava classes que podem ser divididas por uma reta. Em 1969, Marvin Minsky e Seymour Papert mostraram que ele não resolve o XOR (“um ou outro, mas não os dois”), e a pesquisa em redes neurais esfriou.",
+          "brasil": false,
+          "eixos": [
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "ROSENBLATT, F. The perceptron: a probabilistic model for information storage and organization in the brain. Psychological Review, v. 65, n. 6, p. 386-408, 1958.",
+            "url": "https://doi.org/10.1037/h0042519"
+          },
+          "revisado": false
+        },
+        {
+          "id": "e2-eliza",
+          "ano": "1966",
+          "titulo": "ELIZA, a primeira chatbot famosa",
+          "texto": "Joseph Weizenbaum, no MIT, criou um programa que imitava uma psicoterapeuta: procurava palavras-chave na frase do usuário e a devolvia em forma de pergunta. Muita gente acreditou que ELIZA entendia o que lia, o que preocupou o próprio autor e virou um alerta que vale até hoje para os chatbots.",
+          "brasil": false,
+          "eixos": [
+            "IA",
+            "SOFTWARE"
+          ],
+          "fonte": {
+            "titulo": "WEIZENBAUM, J. ELIZA: a computer program for the study of natural language communication between man and machine. Communications of the ACM, v. 9, n. 1, p. 36-45, 1966.",
+            "url": "https://doi.org/10.1145/365153.365168"
+          },
+          "revisado": false
+        },
+        {
+          "id": "e2-brasil-zezinho",
+          "ano": "1957 e 1961",
+          "titulo": "Enquanto isso, no Brasil: os primeiros computadores",
+          "texto": "Em 1957 chegou ao país o primeiro computador, um UNIVAC-120 comprado pelo governo do estado de São Paulo. Em 1961, alunos do Instituto Tecnológico de Aeronáutica (ITA) construíram o Zezinho, computador experimental feito no Brasil.",
+          "brasil": true,
+          "eixos": [
+            "HARDWARE"
+          ],
+          "fonte": {
+            "titulo": "A confirmar pelo grupo: histórico do ITA e registros sobre o UNIVAC-120 em São Paulo."
+          },
+          "revisado": false
+        },
+        {
+          "id": "e2-brasil-newton",
+          "ano": "1963",
+          "titulo": "Enquanto isso, no Brasil: uma lógica que aceita contradições",
+          "texto": "O matemático brasileiro Newton da Costa formulou a lógica paraconsistente, que permite raciocinar com informações contraditórias sem concluir que tudo é verdadeiro. Décadas depois, pesquisadores brasileiros aplicaram essas lógicas em sistemas de IA e robótica que precisam lidar com dados conflitantes.",
+          "brasil": true,
+          "eixos": [
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "DA COSTA, N. C. A. Sistemas formais inconsistentes. Tese (Cátedra) - Universidade Federal do Paraná, 1963."
+          },
+          "revisado": false,
+          "verificar": "Confirmar exemplos de aplicação em IA e robótica no Brasil."
+        }
+      ],
+      "desafio": {
+        "id": "era2-quiz",
+        "tipo": "quiz",
+        "titulo": "Checkpoint da Fundação",
+        "instrucoes": "Responda às 3 perguntas. Cada acerto vale 100 pontos; cada dica custa 25.",
+        "perguntas": [
+          {
+            "id": "era2-p1",
+            "enunciado": "O que o Teste de Turing avalia?",
+            "alternativas": [
+              "A velocidade de cálculo de um computador",
+              "Se a máquina tem consciência",
+              "A quantidade de memória do computador",
+              "Se um avaliador consegue distinguir a máquina de uma pessoa numa conversa por texto"
+            ],
+            "correta": 3,
+            "dica": "Turing trocou a pergunta “máquinas pensam?” por um jogo.",
+            "explicacao": "No jogo da imitação, de 1950, um avaliador conversa por texto e tenta descobrir quem é a máquina. Turing evitou definir “pensar” e propôs um teste observável."
+          },
+          {
+            "id": "era2-p2",
+            "enunciado": "Por que o livro “Perceptrons” (1969) esfriou a pesquisa em redes neurais?",
+            "alternativas": [
+              "Provou que computadores nunca poderão aprender",
+              "Mostrou que um perceptron de uma camada não resolve problemas como o XOR",
+              "Proibiu pesquisas com neurônios artificiais",
+              "Mostrou que o Perceptron consumia energia demais"
+            ],
+            "correta": 1,
+            "dica": "O problema tem a ver com separar pontos usando uma única reta.",
+            "explicacao": "Minsky e Papert provaram que um perceptron de uma camada só separa classes divisíveis por uma reta. O XOR não é assim. O livro ajudou a esfriar a pesquisa em redes neurais por mais de uma década."
+          },
+          {
+            "id": "era2-p3",
+            "enunciado": "Qual computador experimental foi construído por alunos do ITA em 1961?",
+            "alternativas": [
+              "Patinho Feio",
+              "UNIVAC-120",
+              "Zezinho",
+              "Cobra 530"
+            ],
+            "correta": 2,
+            "dica": "Tem nome de apelido carinhoso.",
+            "explicacao": "O Zezinho foi construído no ITA em 1961. O UNIVAC-120 (1957) foi importado pelo governo de São Paulo, e o Patinho Feio só viria em 1972, na USP.",
+            "brasil": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "era3",
+      "periodo": 3,
+      "titulo": "Expansão da Computação",
+      "anos": "1970 a 1990",
+      "resumo": "Sistemas especialistas, invernos da IA e a volta das redes neurais com o backpropagation.",
+      "fichas": [
+        {
+          "id": "e3-especialistas",
+          "ano": "1970 a 1980",
+          "titulo": "Sistemas especialistas",
+          "texto": "Programas como o MYCIN, criado em Stanford nos anos 1970, guardavam o conhecimento de especialistas em centenas de regras SE-ENTÃO para recomendar tratamentos de infecções. Em 1980, o XCON passou a configurar pedidos de computadores na empresa DEC e mostrou que a IA podia dar lucro.",
+          "brasil": false,
+          "eixos": [
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "BUCHANAN, B. G.; SHORTLIFFE, E. H. Rule-Based Expert Systems: the MYCIN experiments of the Stanford Heuristic Programming Project. Reading: Addison-Wesley, 1984."
+          },
+          "revisado": false
+        },
+        {
+          "id": "e3-invernos",
+          "ano": "1973 e 1987",
+          "titulo": "Os invernos da IA",
+          "texto": "Promessas exageradas e resultados limitados levaram a cortes de verba duas vezes: depois do Relatório Lighthill, de 1973, no Reino Unido, e com o colapso do mercado de máquinas LISP no fim dos anos 1980. Esses períodos de descrédito ficaram conhecidos como invernos da IA.",
+          "brasil": false,
+          "eixos": [
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "LIGHTHILL, J. Artificial Intelligence: a general survey. Londres: Science Research Council, 1973."
+          },
+          "revisado": false
+        },
+        {
+          "id": "e3-prolog",
+          "ano": "1972 e 1982",
+          "titulo": "Programar com lógica",
+          "texto": "A linguagem Prolog, criada na França em 1972 por Alain Colmerauer e equipe, permite programar descrevendo fatos e regras lógicas, e o computador deduz as respostas. Em 1982, o Japão lançou o Projeto de Computadores de Quinta Geração, que apostou em máquinas de lógica para a IA.",
+          "brasil": false,
+          "eixos": [
+            "SOFTWARE",
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "COLMERAUER, A.; ROUSSEL, P. The birth of Prolog. In: History of Programming Languages II. Nova York: ACM, 1996."
+          },
+          "revisado": false
+        },
+        {
+          "id": "e3-backprop",
+          "ano": "1986",
+          "titulo": "Backpropagation resolve o XOR",
+          "texto": "David Rumelhart, Geoffrey Hinton e Ronald Williams popularizaram um método eficiente para calcular quanto cada peso de uma rede com camadas ocultas deve mudar. Com camadas ocultas, a rede finalmente resolve o XOR. Em 1989, Yann LeCun usou redes convolucionais treinadas assim para ler códigos postais escritos à mão nos Estados Unidos.",
+          "brasil": false,
+          "eixos": [
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "RUMELHART, D. E.; HINTON, G. E.; WILLIAMS, R. J. Learning representations by back-propagating errors. Nature, v. 323, p. 533-536, 1986.",
+            "url": "https://doi.org/10.1038/323533a0"
+          },
+          "revisado": false
+        },
+        {
+          "id": "e3-brasil-patinho",
+          "ano": "1972 e 1978",
+          "titulo": "Enquanto isso, no Brasil: Patinho Feio e a SBC",
+          "texto": "Em 1972, a Escola Politécnica da USP apresentou o Patinho Feio, minicomputador projetado e construído no país. Em 1978 foi fundada a Sociedade Brasileira de Computação (SBC), que até hoje reúne pesquisadores e organiza eventos da área, inclusive de inteligência artificial.",
+          "brasil": true,
+          "eixos": [
+            "HARDWARE"
+          ],
+          "fonte": {
+            "titulo": "A confirmar pelo grupo: histórico da Poli-USP e da Sociedade Brasileira de Computação."
+          },
+          "revisado": false
+        },
+        {
+          "id": "e3-brasil-lei",
+          "ano": "1984",
+          "titulo": "Enquanto isso, no Brasil: reserva de mercado",
+          "texto": "A Lei de Informática (Lei 7.232/1984) restringiu a importação de computadores para estimular fabricantes nacionais. Nos anos 1980, pesquisadores brasileiros de IA também passaram a se reunir no Simpósio Brasileiro de Inteligência Artificial (SBIA).",
+          "brasil": true,
+          "eixos": [
+            "HARDWARE",
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "BRASIL. Lei nº 7.232, de 29 de outubro de 1984. Dispõe sobre a Política Nacional de Informática.",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l7232.htm"
+          },
+          "revisado": false,
+          "verificar": "Confirmar o ano da primeira edição do SBIA."
+        }
+      ],
+      "desafio": {
+        "id": "era3-quiz",
+        "tipo": "quiz",
+        "titulo": "Checkpoint da Expansão",
+        "instrucoes": "Responda às 3 perguntas. Cada acerto vale 100 pontos; cada dica custa 25.",
+        "perguntas": [
+          {
+            "id": "era3-p1",
+            "enunciado": "Como um sistema especialista como o MYCIN tomava decisões?",
+            "alternativas": [
+              "Treinando uma rede neural com milhões de imagens",
+              "Buscando respostas na internet",
+              "Aplicando regras SE-ENTÃO escritas a partir do conhecimento de especialistas",
+              "Sorteando respostas"
+            ],
+            "correta": 2,
+            "dica": "Repare em como a IAra está falando nesta sala.",
+            "explicacao": "Sistemas especialistas guardavam o conhecimento de médicos, engenheiros e outros especialistas em regras SE-ENTÃO. Funcionavam bem em domínios estreitos, mas eram caros de manter e não aprendiam sozinhos."
+          },
+          {
+            "id": "era3-p2",
+            "enunciado": "O que foi um “inverno da IA”?",
+            "alternativas": [
+              "Uma conferência de IA realizada no inverno",
+              "Uma falha de hardware causada pelo frio",
+              "O nome de um sistema especialista",
+              "Um período de cortes de verba e descrédito depois de promessas não cumpridas"
+            ],
+            "correta": 3,
+            "dica": "Tem a ver com dinheiro e expectativas.",
+            "explicacao": "Houve dois grandes invernos: depois do Relatório Lighthill (1973) e com o colapso do mercado de máquinas LISP no fim dos anos 1980."
+          },
+          {
+            "id": "era3-p3",
+            "enunciado": "O que a Lei de Informática de 1984 fez no Brasil?",
+            "alternativas": [
+              "Criou uma reserva de mercado para estimular a indústria nacional de informática",
+              "Proibiu a importação de qualquer software",
+              "Criou a primeira faculdade de computação",
+              "Regulamentou o uso de inteligência artificial"
+            ],
+            "correta": 0,
+            "dica": "O objetivo era fortalecer fabricantes brasileiros.",
+            "explicacao": "A Lei 7.232/1984 restringiu importações para fortalecer fabricantes nacionais. O tema ainda gera debate: protegeu a indústria local, mas encareceu e atrasou o acesso a tecnologia.",
+            "brasil": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "era4",
+      "periodo": 4,
+      "titulo": "Internet e Conectividade",
+      "anos": "1990 a 2010",
+      "resumo": "Deep Blue, aprendizado com dados da web, CAPTCHA e os primeiros carros autônomos.",
+      "fichas": [
+        {
+          "id": "e4-deepblue",
+          "ano": "1997",
+          "titulo": "Deep Blue vence Kasparov",
+          "texto": "O computador Deep Blue, da IBM, derrotou o campeão mundial de xadrez Garry Kasparov numa partida de seis jogos. Ele explorava a árvore de jogadas com busca e poda alfa-beta e usava chips dedicados para avaliar cerca de 200 milhões de posições por segundo.",
+          "brasil": false,
+          "eixos": [
+            "IA",
+            "HARDWARE"
+          ],
+          "fonte": {
+            "titulo": "CAMPBELL, M.; HOANE, A. J.; HSU, F. Deep Blue. Artificial Intelligence, v. 134, n. 1-2, p. 57-83, 2002.",
+            "url": "https://doi.org/10.1016/S0004-3702(01)00129-1"
+          },
+          "revisado": false
+        },
+        {
+          "id": "e4-dados",
+          "ano": "1995 a 2002",
+          "titulo": "Aprender com dados",
+          "texto": "A IA trocou regras escritas à mão por estatística. Máquinas de vetores de suporte (1995) aprendiam a separar categorias, o PageRank do Google (1998) ordenava a web pelos links entre páginas e filtros bayesianos (2002) aprendiam a reconhecer spam a partir de exemplos.",
+          "brasil": false,
+          "eixos": [
+            "IA",
+            "SEGURANCA"
+          ],
+          "fonte": {
+            "titulo": "CORTES, C.; VAPNIK, V. Support-vector networks. Machine Learning, v. 20, p. 273-297, 1995.",
+            "url": "https://doi.org/10.1007/BF00994018"
+          },
+          "revisado": false
+        },
+        {
+          "id": "e4-captcha",
+          "ano": "2000 a 2003",
+          "titulo": "CAPTCHA: o teste de Turing ao contrário",
+          "texto": "Para barrar robôs na web, pesquisadores da Universidade Carnegie Mellon criaram desafios fáceis para pessoas e difíceis para máquinas. O nome significa, em inglês, “teste de Turing público e completamente automatizado para diferenciar computadores e humanos”.",
+          "brasil": false,
+          "eixos": [
+            "SEGURANCA",
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "VON AHN, L. et al. CAPTCHA: using hard AI problems for security. In: EUROCRYPT 2003. Berlim: Springer, 2003."
+          },
+          "revisado": false
+        },
+        {
+          "id": "e4-stanley",
+          "ano": "2005 e 2009",
+          "titulo": "Carros sem motorista e milhões de imagens",
+          "texto": "Em 2005, o carro Stanley, da Universidade Stanford, venceu o DARPA Grand Challenge ao percorrer cerca de 212 km no deserto sem motorista. Em 2009, a equipe de Fei-Fei Li publicou a ImageNet, base com milhões de imagens rotuladas que seria o combustível da revolução seguinte.",
+          "brasil": false,
+          "eixos": [
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "DENG, J. et al. ImageNet: a large-scale hierarchical image database. In: IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2009."
+          },
+          "revisado": false
+        },
+        {
+          "id": "e4-brasil-nilc",
+          "ano": "1993",
+          "titulo": "Enquanto isso, no Brasil: o português para máquinas",
+          "texto": "Na USP de São Carlos foi criado o NILC, Núcleo Interinstitucional de Linguística Computacional, dedicado a fazer computadores processarem o português em tarefas como revisão gramatical e tradução.",
+          "brasil": true,
+          "eixos": [
+            "IA",
+            "SOFTWARE"
+          ],
+          "fonte": {
+            "titulo": "A confirmar pelo grupo: página institucional do NILC (ICMC-USP)."
+          },
+          "revisado": false,
+          "verificar": "Confirmar o ano de criação do NILC."
+        },
+        {
+          "id": "e4-brasil-urna",
+          "ano": "1996",
+          "titulo": "Enquanto isso, no Brasil: a urna eletrônica",
+          "texto": "Nas eleições municipais de 1996, o Brasil usou urnas eletrônicas pela primeira vez. Não é IA, mas é um marco nacional de informatização, com pontes para os eixos Hardware e Segurança do museu.",
+          "brasil": true,
+          "eixos": [
+            "HARDWARE",
+            "SEGURANCA"
+          ],
+          "fonte": {
+            "titulo": "A confirmar pelo grupo: histórico da urna eletrônica no portal do Tribunal Superior Eleitoral."
+          },
+          "revisado": false
+        }
+      ],
+      "desafio": {
+        "id": "era4-quiz",
+        "tipo": "quiz",
+        "titulo": "Checkpoint da Internet",
+        "instrucoes": "Responda às 3 perguntas. Cada acerto vale 100 pontos; cada dica custa 25.",
+        "perguntas": [
+          {
+            "id": "era4-p1",
+            "enunciado": "Além de chips dedicados, que técnica ajudou o Deep Blue a analisar tantas jogadas?",
+            "alternativas": [
+              "Um grande modelo de linguagem",
+              "Busca em árvore com poda alfa-beta",
+              "Regras escritas pelo próprio Kasparov",
+              "Sorteio de jogadas"
+            ],
+            "correta": 1,
+            "dica": "Pense em cortar galhos de uma árvore que não vão mudar a decisão.",
+            "explicacao": "A poda alfa-beta descarta ramos da árvore de jogadas que não podem mudar a escolha final. Somada a chips dedicados, permitia avaliar cerca de 200 milhões de posições por segundo."
+          },
+          {
+            "id": "era4-p2",
+            "enunciado": "Para que serve um CAPTCHA?",
+            "alternativas": [
+              "Acelerar o carregamento de páginas",
+              "Criptografar senhas",
+              "Diferenciar pessoas de programas automáticos na web",
+              "Traduzir sites automaticamente"
+            ],
+            "correta": 2,
+            "dica": "O nome cita o teste de Turing.",
+            "explicacao": "O CAPTCHA é um teste de Turing ao contrário: quem aplica é a máquina, e o objetivo é provar que você é humano. É uma ponte entre IA e Segurança."
+          },
+          {
+            "id": "era4-p3",
+            "enunciado": "Em 1996, o Brasil usou pela primeira vez nas eleições...",
+            "alternativas": [
+              "Votação pela internet",
+              "Urnas eletrônicas",
+              "Reconhecimento facial de eleitores",
+              "Cédulas com código de barras"
+            ],
+            "correta": 1,
+            "dica": "Ela é usada até hoje em todo o país.",
+            "explicacao": "As urnas eletrônicas estrearam nas eleições municipais de 1996. Não são IA, mas mostram o Brasil informatizando um processo nacional enquanto a web se espalhava.",
+            "brasil": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "era5",
+      "periodo": 5,
+      "titulo": "Era Digital e Inteligência Artificial",
+      "anos": "2010 até hoje",
+      "resumo": "Deep learning com GPUs, AlphaGo, Transformers, IA generativa e as primeiras leis sobre IA.",
+      "fichas": [
+        {
+          "id": "e5-alexnet",
+          "ano": "2012",
+          "titulo": "AlexNet e as GPUs",
+          "texto": "Uma rede neural profunda treinada em placas de vídeo (GPUs) venceu a competição ImageNet com larga vantagem. O resultado mostrou que muitos dados, redes com várias camadas e hardware paralelo funcionavam juntos, e iniciou a era do deep learning.",
+          "brasil": false,
+          "eixos": [
+            "IA",
+            "HARDWARE"
+          ],
+          "fonte": {
+            "titulo": "KRIZHEVSKY, A.; SUTSKEVER, I.; HINTON, G. E. ImageNet classification with deep convolutional neural networks. In: Advances in Neural Information Processing Systems 25 (NIPS), 2012."
+          },
+          "revisado": false
+        },
+        {
+          "id": "e5-alphago",
+          "ano": "2016",
+          "titulo": "AlphaGo",
+          "texto": "O sistema AlphaGo, da DeepMind, venceu Lee Sedol, um dos melhores jogadores de Go do mundo, por 4 a 1. O Go tem posições demais para uma busca exaustiva; o AlphaGo combinou redes neurais com busca em árvore Monte Carlo.",
+          "brasil": false,
+          "eixos": [
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "SILVER, D. et al. Mastering the game of Go with deep neural networks and tree search. Nature, v. 529, p. 484-489, 2016.",
+            "url": "https://doi.org/10.1038/nature16961"
+          },
+          "revisado": false
+        },
+        {
+          "id": "e5-transformer",
+          "ano": "2017 a 2022",
+          "titulo": "Transformers e IA generativa",
+          "texto": "O artigo “Attention Is All You Need” (2017) apresentou o Transformer, arquitetura que processa as palavras de um texto em paralelo usando atenção. Ela é a base dos grandes modelos de linguagem que, a partir do ChatGPT (2022), popularizaram a IA generativa.",
+          "brasil": false,
+          "eixos": [
+            "IA",
+            "SOFTWARE"
+          ],
+          "fonte": {
+            "titulo": "VASWANI, A. et al. Attention is all you need. In: Advances in Neural Information Processing Systems 30 (NIPS), 2017.",
+            "url": "https://arxiv.org/abs/1706.03762"
+          },
+          "revisado": false
+        },
+        {
+          "id": "e5-ciencia",
+          "ano": "2020 a 2024",
+          "titulo": "Ciência, prêmios e regras",
+          "texto": "O AlphaFold 2 (2020) previu estruturas de proteínas com precisão inédita. Em 2024, o Nobel de Química premiou Demis Hassabis e John Jumper por esse trabalho, junto com David Baker, e o Nobel de Física premiou John Hopfield e Geoffrey Hinton por fundamentos das redes neurais. No mesmo ano, a União Europeia aprovou o AI Act, primeira lei ampla sobre IA.",
+          "brasil": false,
+          "eixos": [
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "THE NOBEL PRIZE. The Nobel Prize in Chemistry 2024. Nobel Prize Outreach, 2024.",
+            "url": "https://www.nobelprize.org/prizes/chemistry/2024/summary/"
+          },
+          "revisado": false
+        },
+        {
+          "id": "e5-brasil-lgpd",
+          "ano": "2018",
+          "titulo": "Enquanto isso, no Brasil: dados pessoais e IA na Justiça",
+          "texto": "A Lei Geral de Proteção de Dados (Lei 13.709/2018) definiu regras para o uso de dados pessoais, base para qualquer IA que use dados de pessoas. No mesmo ano, o Supremo Tribunal Federal anunciou o Victor, ferramenta de IA desenvolvida com a Universidade de Brasília para ajudar na triagem de processos.",
+          "brasil": true,
+          "eixos": [
+            "IA",
+            "SEGURANCA"
+          ],
+          "fonte": {
+            "titulo": "BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD).",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+          },
+          "revisado": false,
+          "verificar": "Confirmar data e descrição do projeto Victor no portal do STF."
+        },
+        {
+          "id": "e5-brasil-estrategia",
+          "ano": "2021 a 2024",
+          "titulo": "Enquanto isso, no Brasil: estratégia e marco legal",
+          "texto": "O Brasil publicou a Estratégia Brasileira de Inteligência Artificial (EBIA) em 2021. Em 2024, o Senado aprovou o PL 2338/2023, proposta de marco legal da IA, e o governo lançou o Plano Brasileiro de Inteligência Artificial (PBIA). Modelos de linguagem treinados para o português, como o Sabiá, mostram a pesquisa nacional na área.",
+          "brasil": true,
+          "eixos": [
+            "IA"
+          ],
+          "fonte": {
+            "titulo": "SENADO FEDERAL. Projeto de Lei nº 2338, de 2023. Dispõe sobre o uso da Inteligência Artificial."
+          },
+          "revisado": false,
+          "verificar": "Confirmar a situação atual do PL 2338/2023 e o ano de lançamento do Sabiá."
+        }
+      ],
+      "desafio": {
+        "id": "era5-quiz",
+        "tipo": "quiz",
+        "titulo": "Checkpoint da Era da IA",
+        "instrucoes": "Responda às 3 perguntas. Cada acerto vale 100 pontos; cada dica custa 25.",
+        "perguntas": [
+          {
+            "id": "era5-p1",
+            "enunciado": "O que tornou possível o salto do deep learning em 2012?",
+            "alternativas": [
+              "A invenção do Perceptron",
+              "Regras SE-ENTÃO escritas por especialistas",
+              "O fim da internet discada",
+              "Redes profundas treinadas em GPUs com grandes bases de dados, como a ImageNet"
+            ],
+            "correta": 3,
+            "dica": "Três ingredientes: dados, camadas e um tipo de placa de computador.",
+            "explicacao": "A AlexNet juntou muitos dados rotulados, redes com várias camadas e GPUs. Repare que o método de treino, o backpropagation, era de 1986: o salto veio dos dados e do hardware."
+          },
+          {
+            "id": "era5-p2",
+            "enunciado": "O que é o Transformer, apresentado em 2017?",
+            "alternativas": [
+              "Uma arquitetura de rede neural baseada em atenção, base dos grandes modelos de linguagem",
+              "Um robô que muda de forma",
+              "Um tipo de placa de vídeo",
+              "Um protocolo de segurança da internet"
+            ],
+            "correta": 0,
+            "dica": "O título do artigo diz que “atenção é tudo de que você precisa”.",
+            "explicacao": "O Transformer olha todas as palavras de um texto ao mesmo tempo e calcula quais importam para cada uma. Isso permitiu treinar modelos enormes em paralelo, como os que vieram depois do ChatGPT."
+          },
+          {
+            "id": "era5-p3",
+            "enunciado": "Qual lei brasileira de 2018 regula o uso de dados pessoais, inclusive por sistemas de IA?",
+            "alternativas": [
+              "Lei de Informática",
+              "Marco Civil da Internet",
+              "Lei Geral de Proteção de Dados (LGPD)",
+              "Lei do Software"
+            ],
+            "correta": 2,
+            "dica": "A sigla tem quatro letras.",
+            "explicacao": "A LGPD (Lei 13.709/2018) define como dados pessoais podem ser coletados e usados. Sistemas de IA que usam dados de pessoas precisam segui-la. Por isso este jogo não pede o seu nome.",
+            "brasil": true
+          }
+        ]
+      }
+    }
+  ],
+  "final": {
+    "id": "final-linha-do-tempo",
+    "tipo": "ordenacao",
+    "titulo": "Linha do tempo da memória",
+    "instrucoes": "Organize os fragmentos de memória da IAra do mais antigo (no topo) para o mais recente. Use as setas para mover cada carta.",
+    "itens": [
+      {
+        "id": "lt-boole",
+        "ano": 1854,
+        "titulo": "Boole escreve a lógica como álgebra"
+      },
+      {
+        "id": "lt-mcculloch",
+        "ano": 1943,
+        "titulo": "McCulloch e Pitts propõem o neurônio artificial"
+      },
+      {
+        "id": "lt-dartmouth",
+        "ano": 1956,
+        "titulo": "Conferência de Dartmouth dá nome à IA"
+      },
+      {
+        "id": "lt-patinho",
+        "ano": 1972,
+        "titulo": "Patinho Feio é apresentado na USP",
+        "brasil": true
+      },
+      {
+        "id": "lt-backprop",
+        "ano": 1986,
+        "titulo": "Backpropagation populariza redes com camadas ocultas"
+      },
+      {
+        "id": "lt-deepblue",
+        "ano": 1997,
+        "titulo": "Deep Blue vence Kasparov no xadrez"
+      },
+      {
+        "id": "lt-transformer",
+        "ano": 2017,
+        "titulo": "Surge a arquitetura Transformer"
+      },
+      {
+        "id": "lt-lgpd",
+        "ano": 2018,
+        "titulo": "Brasil aprova a LGPD",
+        "brasil": true
+      }
+    ]
+  }
+}
