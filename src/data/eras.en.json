@@ -57,7 +57,7 @@
           "texto": "Brazil had no computers or AI research yet. Large volumes of data, such as those of the 1920 Census, were processed with punched-card tabulating machines, the technology Herman Hollerith created for the 1890 United States census. Electronic computing would only arrive in the country in 1957.",
           "brasil": true,
           "eixos": ["HARDWARE"],
-          "fonte": { "titulo": "To be confirmed by the team: IBGE historical documentation on the 1920 Census." }
+          "fonte": { "titulo": "FIORAVANTI, C. Radiografia do campo. Pesquisa FAPESP, São Paulo, n. 289, mar. 2020.", "url": "https://revistapesquisa.fapesp.br/radiografia-do-campo/" }
         }
       ],
       "desafio": {
@@ -168,10 +168,10 @@
           "id": "e2-brasil-zezinho",
           "ano": "1957 and 1961",
           "titulo": "Meanwhile, in Brazil: the first computers",
-          "texto": "In 1957, the first computer arrived in the country, a UNIVAC-120 bought by the São Paulo state government. In 1961, students at the Aeronautics Institute of Technology (ITA) built Zezinho, an experimental computer made in Brazil.",
+          "texto": "In 1957, the first computer arrived in the country, a UNIVAC-120 bought by the São Paulo state government and used to calculate water consumption in the capital. In 1961, graduating students at the Aeronautics Institute of Technology (ITA) built Zezinho, considered the first computer made in Brazil, for teaching purposes.",
           "brasil": true,
           "eixos": ["HARDWARE"],
-          "fonte": { "titulo": "To be confirmed by the team: ITA history and records about the UNIVAC-120 in São Paulo." }
+          "fonte": { "titulo": "UNIVERSIDADE DE SÃO PAULO. Sessenta anos de Tecnologia da Informação na USP. São Paulo: USP, 2025; FANG, I. et al. História do Centro de Cálculo Numérico (CCN) e suas contribuições. São Paulo: IME-USP.", "url": "https://admin.eesc.usp.br/informatica/wp-content/uploads/2026/02/Revista_60_Anos_TI_USP.pdf" }
         },
         {
           "id": "e2-brasil-newton",
@@ -180,7 +180,7 @@
           "texto": "Brazilian mathematician Newton da Costa formulated paraconsistent logic, which allows reasoning with contradictory information without concluding that everything is true. Decades later, Brazilian researchers applied these logics to AI and robotics systems that must handle conflicting data.",
           "brasil": true,
           "eixos": ["IA"],
-          "fonte": { "titulo": "DA COSTA, N. C. A. Sistemas formais inconsistentes. Thesis - Universidade Federal do Paraná, 1963." }
+          "fonte": { "titulo": "COSTA, N. C. A. da. Sistemas formais inconsistentes. Tese (Cátedra) - Universidade Federal do Paraná, Curitiba, 1963." }
         }
       ],
       "desafio": {
@@ -280,7 +280,7 @@
           "texto": "In 1972, the Polytechnic School of the University of São Paulo presented the Patinho Feio (“Ugly Duckling”), a minicomputer designed and built in the country. In 1978, the Brazilian Computer Society (SBC) was founded; to this day it brings researchers together and organizes events in the field, including on artificial intelligence.",
           "brasil": true,
           "eixos": ["HARDWARE"],
-          "fonte": { "titulo": "To be confirmed by the team: history of Poli-USP and of the Brazilian Computer Society." }
+          "fonte": { "titulo": "ZAPAROLLI, D. O legado do Patinho Feio. Pesquisa FAPESP, São Paulo, n. 322, dez. 2022.", "url": "https://revistapesquisa.fapesp.br/o-legado-do-patinho-feio/" }
         },
         {
           "id": "e3-brasil-lei",
@@ -400,7 +400,7 @@
           "texto": "At the University of São Paulo in São Carlos, NILC, the Interinstitutional Center for Computational Linguistics, was created to make computers process Portuguese in tasks such as grammar checking and translation.",
           "brasil": true,
           "eixos": ["IA", "SOFTWARE"],
-          "fonte": { "titulo": "To be confirmed by the team: NILC (ICMC-USP) institutional page." }
+          "fonte": { "titulo": "NILC. Interinstitutional Center for Computational Linguistics. São Carlos: ICMC-USP.", "url": "https://sites.google.com/view/nilc-usp/" }
         },
         {
           "id": "e4-brasil-urna",
@@ -409,7 +409,7 @@
           "texto": "In the 1996 municipal elections, Brazil used electronic ballot boxes for the first time. It is not AI, but it is a national computerization milestone, linked to the museum's Hardware and Security wings.",
           "brasil": true,
           "eixos": ["HARDWARE", "SEGURANCA"],
-          "fonte": { "titulo": "To be confirmed by the team: history of the electronic ballot box on the Superior Electoral Court (TSE) website." }
+          "fonte": { "titulo": "TRIBUNAL SUPERIOR ELEITORAL. Urna eletrônica 25 anos: lançado em 1996, equipamento é o protagonista da maior eleição informatizada do mundo. Brasília: TSE, 2021.", "url": "https://www.tse.jus.br/comunicacao/noticias/2021/Maio/urna-eletronica-25-anos-lancado-em-1996-equipamento-e-o-protagonista-da-maior-eleicao-informatizada-do-mundo" }
         }
       ],
       "desafio": {
@@ -529,10 +529,10 @@
           "id": "e5-brasil-estrategia",
           "ano": "2021 to 2024",
           "titulo": "Meanwhile, in Brazil: strategy and legal framework",
-          "texto": "Brazil published its Brazilian Artificial Intelligence Strategy (EBIA) in 2021. In 2024, the Senate approved Bill 2338/2023, a proposed legal framework for AI, and the government launched the Brazilian Artificial Intelligence Plan (PBIA). Language models trained for Portuguese, such as Sabiá, show national research in the field.",
+          "texto": "Brazil published its Brazilian Artificial Intelligence Strategy (EBIA) in 2021. In 2024, the Senate approved Bill 2338/2023, a proposed legal framework for AI, which moved on to the Chamber of Deputies, and the government launched the Brazilian Artificial Intelligence Plan (PBIA). Language models trained for Portuguese, such as Sabiá (2023), show national research in the field.",
           "brasil": true,
           "eixos": ["IA"],
-          "fonte": { "titulo": "SENADO FEDERAL. Projeto de Lei nº 2338, de 2023. Dispõe sobre o uso da Inteligência Artificial." }
+          "fonte": { "titulo": "SENADO FEDERAL. Projeto de Lei nº 2338, de 2023. Dispõe sobre o uso da Inteligência Artificial. Brasília: Senado Federal, 2023.", "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233" }
         }
       ],
       "desafio": {

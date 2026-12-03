@@ -76,10 +76,10 @@
             "HARDWARE"
           ],
           "fonte": {
-            "titulo": "A confirmar pelo grupo: documentação histórica do IBGE sobre o Recenseamento de 1920."
+            "titulo": "FIORAVANTI, C. Radiografia do campo. Pesquisa FAPESP, São Paulo, n. 289, mar. 2020.",
+            "url": "https://revistapesquisa.fapesp.br/radiografia-do-campo/"
           },
-          "revisado": false,
-          "verificar": "Confirmar o uso de tabuladoras Hollerith no censo de 1920."
+          "revisado": false
         }
       ],
       "desafio": {
@@ -203,13 +203,14 @@
           "id": "e2-brasil-zezinho",
           "ano": "1957 e 1961",
           "titulo": "Enquanto isso, no Brasil: os primeiros computadores",
-          "texto": "Em 1957 chegou ao país o primeiro computador, um UNIVAC-120 comprado pelo governo do estado de São Paulo. Em 1961, alunos do Instituto Tecnológico de Aeronáutica (ITA) construíram o Zezinho, computador experimental feito no Brasil.",
+          "texto": "Em 1957 chegou ao país o primeiro computador, um UNIVAC-120 comprado pelo governo do estado de São Paulo e usado para calcular o consumo de água da capital. Em 1961, formandos do Instituto Tecnológico de Aeronáutica (ITA) construíram o Zezinho, considerado o primeiro computador feito no Brasil, com fins didáticos.",
           "brasil": true,
           "eixos": [
             "HARDWARE"
           ],
           "fonte": {
-            "titulo": "A confirmar pelo grupo: histórico do ITA e registros sobre o UNIVAC-120 em São Paulo."
+            "titulo": "UNIVERSIDADE DE SÃO PAULO. Sessenta anos de Tecnologia da Informação na USP. São Paulo: USP, 2025; FANG, I. et al. História do Centro de Cálculo Numérico (CCN) e suas contribuições. São Paulo: IME-USP.",
+            "url": "https://admin.eesc.usp.br/informatica/wp-content/uploads/2026/02/Revista_60_Anos_TI_USP.pdf"
           },
           "revisado": false
         },
@@ -223,10 +224,9 @@
             "IA"
           ],
           "fonte": {
-            "titulo": "DA COSTA, N. C. A. Sistemas formais inconsistentes. Tese (Cátedra) - Universidade Federal do Paraná, 1963."
+            "titulo": "COSTA, N. C. A. da. Sistemas formais inconsistentes. Tese (Cátedra) - Universidade Federal do Paraná, Curitiba, 1963."
           },
-          "revisado": false,
-          "verificar": "Confirmar exemplos de aplicação em IA e robótica no Brasil."
+          "revisado": false
         }
       ],
       "desafio": {
@@ -353,7 +353,8 @@
             "HARDWARE"
           ],
           "fonte": {
-            "titulo": "A confirmar pelo grupo: histórico da Poli-USP e da Sociedade Brasileira de Computação."
+            "titulo": "ZAPAROLLI, D. O legado do Patinho Feio. Pesquisa FAPESP, São Paulo, n. 322, dez. 2022.",
+            "url": "https://revistapesquisa.fapesp.br/o-legado-do-patinho-feio/"
           },
           "revisado": false
         },
@@ -371,8 +372,7 @@
             "titulo": "BRASIL. Lei nº 7.232, de 29 de outubro de 1984. Dispõe sobre a Política Nacional de Informática.",
             "url": "https://www.planalto.gov.br/ccivil_03/leis/l7232.htm"
           },
-          "revisado": false,
-          "verificar": "Confirmar o ano da primeira edição do SBIA."
+          "revisado": false
         }
       ],
       "desafio": {
@@ -503,10 +503,10 @@
             "SOFTWARE"
           ],
           "fonte": {
-            "titulo": "A confirmar pelo grupo: página institucional do NILC (ICMC-USP)."
+            "titulo": "NILC. Interinstitutional Center for Computational Linguistics. São Carlos: ICMC-USP.",
+            "url": "https://sites.google.com/view/nilc-usp/"
           },
-          "revisado": false,
-          "verificar": "Confirmar o ano de criação do NILC."
+          "revisado": false
         },
         {
           "id": "e4-brasil-urna",
@@ -519,7 +519,8 @@
             "SEGURANCA"
           ],
           "fonte": {
-            "titulo": "A confirmar pelo grupo: histórico da urna eletrônica no portal do Tribunal Superior Eleitoral."
+            "titulo": "TRIBUNAL SUPERIOR ELEITORAL. Urna eletrônica 25 anos: lançado em 1996, equipamento é o protagonista da maior eleição informatizada do mundo. Brasília: TSE, 2021.",
+            "url": "https://www.tse.jus.br/comunicacao/noticias/2021/Maio/urna-eletronica-25-anos-lancado-em-1996-equipamento-e-o-protagonista-da-maior-eleicao-informatizada-do-mundo"
           },
           "revisado": false
         }
@@ -655,23 +656,22 @@
             "titulo": "BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD).",
             "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
           },
-          "revisado": false,
-          "verificar": "Confirmar data e descrição do projeto Victor no portal do STF."
+          "revisado": false
         },
         {
           "id": "e5-brasil-estrategia",
           "ano": "2021 a 2024",
           "titulo": "Enquanto isso, no Brasil: estratégia e marco legal",
-          "texto": "O Brasil publicou a Estratégia Brasileira de Inteligência Artificial (EBIA) em 2021. Em 2024, o Senado aprovou o PL 2338/2023, proposta de marco legal da IA, e o governo lançou o Plano Brasileiro de Inteligência Artificial (PBIA). Modelos de linguagem treinados para o português, como o Sabiá, mostram a pesquisa nacional na área.",
+          "texto": "O Brasil publicou a Estratégia Brasileira de Inteligência Artificial (EBIA) em 2021. Em 2024, o Senado aprovou o PL 2338/2023, proposta de marco legal da IA, que seguiu para a Câmara dos Deputados, e o governo lançou o Plano Brasileiro de Inteligência Artificial (PBIA). Modelos de linguagem treinados para o português, como o Sabiá (2023), mostram a pesquisa nacional na área.",
           "brasil": true,
           "eixos": [
             "IA"
           ],
           "fonte": {
-            "titulo": "SENADO FEDERAL. Projeto de Lei nº 2338, de 2023. Dispõe sobre o uso da Inteligência Artificial."
+            "titulo": "SENADO FEDERAL. Projeto de Lei nº 2338, de 2023. Dispõe sobre o uso da Inteligência Artificial. Brasília: Senado Federal, 2023.",
+            "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233"
           },
-          "revisado": false,
-          "verificar": "Confirmar a situação atual do PL 2338/2023 e o ano de lançamento do Sabiá."
+          "revisado": false
         }
       ],
       "desafio": {
