@@ -8,6 +8,24 @@ Cada ação do jogador é enviada para a nossa API, [museu-ia-api](https://githu
 
 Grupo: Caio Caetano Marques, Ruben Borges de Souza e Pedro Lucas.
 
+## Funcionalidades
+
+- **Tela de título** com menu: continuar, novo jogo, arquivo, configurações, créditos e painel do professor
+- **Prólogo e epílogo** em cenas ilustradas com diálogo
+- **Mapa do museu** com os cinco portais (um por período) e o Núcleo; mostra o que já foi restaurado
+- **Salas das eras**: o jogador explora o cenário e recupera memórias (fichas com texto e fonte), incluindo os marcos do Brasil de cada período
+- **Duelos contra o Ruído**: perguntas sobre a era; acerto fere o Ruído, erro apaga a lanterna; dica do guardião custa pontos; sempre aparece a explicação da resposta
+- **Núcleo (desafio final)**: montar a linha do tempo na ordem certa, juntando o que foi visto nas cinco eras
+- **Certificado** com o desempenho por era
+- **Arquivo de memórias** com todas as fichas recuperadas
+- **Progresso** salvo no aparelho (selos no mapa e barra de memória da IAra)
+- **Configurações**: português ou inglês, vozes, legendas, velocidade e tamanho do texto, música, efeitos e reduzir animações
+- **Painel do professor** com o resumo das interações gravadas pela API
+
+## Fontes
+
+Cada ficha tem a sua fonte no campo `fonte` de `src/data/eras.json`. No jogo, a fonte aparece junto da memória recuperada e a lista completa fica na tela de créditos, com link quando existe. O teste de conteúdo não deixa passar ficha sem fonte.
+
 ## Tecnologias
 
 - Expo SDK 58, React Native 0.88 e TypeScript (strict)
@@ -92,6 +110,16 @@ assets/audio/        áudios gerados pelos scripts
 ```
 
 Os paradigmas usados em cada parte estão em [PARADIGMAS.md](PARADIGMAS.md).
+
+## Decisões técnicas
+
+- **MVVM**: as telas só desenham; a lógica fica nos ViewModels (hooks) e nos models.
+- **Fila offline de eventos**: o jogo não depende da internet para funcionar; os eventos esperam no aparelho e vão em lote.
+- **Sessão gerada no app** (UUID): permite registrar eventos antes de falar com a API e não coleta dado pessoal.
+- **Conteúdo em JSON validado**: dá para corrigir textos e fontes sem mexer no código, e o teste aponta o erro.
+- **Arte em SVG e áudio sintetizado em código**: nada de imagens ou músicas de terceiros (direitos autorais).
+- **Animações pela Web Animations API no navegador**: rodam na GPU e pausam fora da tela; foi o que resolveu o travamento do jogo.
+- **Telas de jogo sem rolagem**: o conteúdo diminui de escala até caber, do celular ao computador.
 
 ## Conteúdo
 
