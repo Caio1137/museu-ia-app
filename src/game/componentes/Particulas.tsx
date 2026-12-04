@@ -12,7 +12,6 @@ interface Particula {
   readonly deriva: number;
 }
 
-/** Poeira luminosa subindo devagar: dá vida e profundidade às cenas. */
 export const Particulas = memo(function Particulas({ cor = '#F0D59A', quantidade = 22, semente = 7 }: { cor?: string; quantidade?: number; semente?: number }) {
   const { config } = useConfiguracoes();
   const [altura, setAltura] = useState(0);
@@ -45,7 +44,6 @@ export const Particulas = memo(function Particulas({ cor = '#F0D59A', quantidade
   );
 });
 
-/** Um grão de poeira subindo. Começa em pontos diferentes do caminho, então a tela já abre cheia. */
 function Mote({ particula, altura, cor }: { particula: Particula; altura: number; cor: string }) {
   return (
     <Movimento

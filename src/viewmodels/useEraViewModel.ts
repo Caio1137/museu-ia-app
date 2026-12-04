@@ -6,10 +6,9 @@ import { analytics } from '../services/analytics';
 import { eraConcluida } from './progressoReducer';
 import { useProgresso } from './ProgressoContext';
 
-/** Quantas fichas o visitante precisa abrir antes de liberar o checkpoint da era. */
+// memórias que precisa abrir antes de liberar o duelo
 export const FICHAS_PARA_LIBERAR_CHECKPOINT = 2;
 
-/** ViewModel da sala de uma era: conteúdo, fichas já abertas e se o checkpoint está liberado. */
 export function useEraViewModel(periodo: Periodo) {
   const { estado } = useProgresso();
   const { config } = useConfiguracoes();

@@ -1,12 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 
-/**
- * Faz o conteúdo caber na altura disponível, sem rolagem: se ele for mais alto que a tela,
- * diminui a escala de tudo (como um zoom menor) e centraliza; se couber, só centraliza na vertical.
- * O conteúdo é medido sempre na largura cheia, então a escala nunca entra em ciclo.
- * Com `preencher`, o conteúdo ocupa pelo menos a tela toda (filhos com flex: 1 se esticam).
- */
+// diminui a escala do conteúdo até caber na tela, sem rolagem
 export function Encaixar({ children, style, centralizar = true, preencher = false }: { children: ReactNode; style?: StyleProp<ViewStyle>; centralizar?: boolean; preencher?: boolean }) {
   const [area, setArea] = useState(0);
   const [natural, setNatural] = useState(0);

@@ -3,7 +3,6 @@ import { StyleSheet, View } from 'react-native';
 import { useLayout } from '../hooks/useLayout';
 import { espaco } from '../theme/tema';
 
-/** Grade responsiva: 1 coluna no celular, 2 no tablet e 3 no computador. */
 export function Grade({ children, maxColunas = 3 }: { readonly children: ReactNode; readonly maxColunas?: number }) {
   const { colunas } = useLayout();
   const n = Math.min(colunas, maxColunas);

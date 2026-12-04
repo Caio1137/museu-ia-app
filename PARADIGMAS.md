@@ -45,9 +45,9 @@ Onde cada critério da disciplina de Paradigmas de Linguagem de Programação ap
 - `useReducer` + Context (`src/viewmodels/ProgressoContext.tsx`): qualquer mudança no progresso re-renderiza as telas que dependem dele.
 - Context de configurações (`src/configuracoes/ConfiguracoesContext.tsx`): trocar o idioma ou o tamanho do texto atualiza o jogo inteiro na hora.
 - Valores animados (`Animated.Value`) em `src/game/componentes/Animacoes.tsx` e no duelo: tremores, clarões, projétil e barras de vida reagem ao estado da luta.
-- Movimentos declarativos (`src/game/componentes/Movimento.tsx`): cada peça diz só *o que* se mexe (trilhas de 0 a 1 por ciclo), e o motor decide *como*. No navegador vira uma animação da Web Animations API, executada pela GPU; no celular, `Animated` com driver nativo. A animação reage ao ambiente: um `IntersectionObserver` pausa o que sai da tela, e a opção "Reduzir animações" desliga tudo. Usado nas salas (`src/game/arte/VidaEras.tsx`), nos personagens (respirar, piscar, falar), no mapa, no Núcleo e nas partículas.
-- Transições (`src/game/componentes/Transicao.tsx`): um progresso de 0 a 3 descreve as fases cobrir, segurar e revelar, e cada camada declara como reage a ele. A troca de tela acontece no meio, por callback, e a revelação espera a tela nova ser desenhada.
-- A caixa de diálogo avisa quem está falando (`aoMudarFalante`), e a cena reage animando o personagem certo.
+- `Movimento` (`src/game/componentes/Movimento.tsx`): cada peça descreve o que se mexe e o componente cuida de animar (Web Animations no navegador, `Animated` no celular). Um `IntersectionObserver` pausa o que sai da tela e a opção "Reduzir animações" desliga tudo.
+- Transições (`src/game/componentes/Transicao.tsx`): um progresso de 0 a 3 (cobrir, segurar, revelar) e cada camada reage a ele.
+- A caixa de diálogo avisa quem está falando (`aoMudarFalante`) e a cena anima o personagem certo.
 - Padrão Observer em `AnalyticsService.assinar`, consumido por `useSyncExternalStore` em `src/hooks/useSincronizacao.ts`: o indicador "Progresso salvo / Sem conexão" reage sozinho ao estado da fila.
 - `useState` e `useEffect` nos ViewModels (`useQuizViewModel`, `useLinhaDoTempoViewModel`) e em `useConsultaApi`, com estados de carregamento e erro.
 - API: Java Stream API em `ProgressoCalculadora`, `AnalyticsService` e `InteracaoService.registrarLote`.
@@ -73,7 +73,13 @@ O critério fala em "widgets", termo do Flutter; no React Native o equivalente s
 
 ## 7. Programação funcional
 
-- **Funções puras**: `enquadrar`, `enquadrarPanorama` e `naTela` (`src/game/componentes/Camera.ts`, com testes em `camera.test.ts`), que calculam que parte da sala aparece em cada tela; `valorNaFaixa`, `quadrosChave`, `quadrosAmostrados`, `piscada`, `onda` e `reta` (`src/game/componentes/trilhas.ts`, com testes em `trilhas.test.ts`), que transformam a descrição de um movimento em quadros-chave; `engrenagem`, `contornoIrregular` e `pontosEspalhados` (`src/game/arte/formas.ts`), que geram os desenhos de forma determinística; os instrumentos de `scripts/lib/sintese.mjs` (cada nota é uma função da frequência e do tempo), além de `calcularPontuacao`, `calcularPontuacaoParcial`, `resumirResultados` (`src/utils/pontuacao.ts`), `embaralhar`, `moverItem`, `sementeDeTexto`, os seletores de `progressoReducer.ts` (`eraDesbloqueada`, `percentualMemoria`, `pontuacaoTotal`) e `validarConteudo`.
+- **Funções puras**:
+  - `enquadrar`, `enquadrarPanorama` e `naTela` em `src/game/componentes/Camera.ts` (testes em `camera.test.ts`)
+  - `valorNaFaixa`, `quadrosChave`, `piscada`, `onda` e `reta` em `src/game/componentes/trilhas.ts` (testes em `trilhas.test.ts`)
+  - `engrenagem`, `contornoIrregular` e `pontosEspalhados` em `src/game/arte/formas.ts`
+  - `calcularPontuacao`, `calcularPontuacaoParcial` e `resumirResultados` em `src/utils/pontuacao.ts`
+  - `embaralhar`, `moverItem`, `sementeDeTexto`, `validarConteudo` e os seletores do `progressoReducer.ts`
+  - os instrumentos de `scripts/lib/sintese.mjs` (cada nota é função da frequência e do tempo)
 - **Imutabilidade**: `progressoReducer` nunca altera o estado recebido, sempre devolve um objeto novo (testado em `progressoReducer.test.ts`); tipos com `readonly`; a fila de analytics é substituída, não modificada.
 - **Funções de ordem superior**: `map`, `filter`, `reduce`, `every`, `some` e `flatMap` sobre eras, fichas e resultados.
 - API: `ProgressoCalculadora` é uma função pura com streams; DTOs são `record`s imutáveis.
@@ -94,7 +100,7 @@ O critério fala em "widgets", termo do Flutter; no React Native o equivalente s
 
 - Nomes em português, padronizados, sem abreviações obscuras.
 - TypeScript em modo `strict`; ESLint (`npm run lint`) sem erros.
-- Comentários JSDoc e Javadoc explicando o porquê de cada módulo.
+- Comentários curtos no topo dos módulos principais e nos trechos menos óbvios (por que a fila descarta um lote, por que a animação pausa fora da tela etc.).
 - Testes: 37 no app (`npm test`) e 10 na API (`./mvnw test`).
 
 ## 10. Documentação

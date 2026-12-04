@@ -1,10 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-/**
- * Acesso ao armazenamento local (AsyncStorage no celular, localStorage na web).
- * Nunca lança erro: se o armazenamento falhar (modo anônimo do navegador, por exemplo),
- * o jogo continua funcionando, só não lembra do progresso.
- */
+// leitura e gravação no AsyncStorage
 export const CHAVES = {
   sessao: '@museu-ia/sessao-id',
   progresso: '@museu-ia/progresso',

@@ -9,20 +9,17 @@ import { estiloInterpolado, NA_WEB, propriedadesEm, quadrosAmostrados, type Tril
 
 export type TipoTransicao = 'portal' | 'duelo' | 'suave';
 
+// transições de tela: portal das eras, entrada do duelo e fade
 export interface OpcoesTransicao {
-  /** Cor do portal. */
   readonly cor?: string;
-  /** Linha pequena acima do título (por exemplo, "Era II · 1950 a 1970"). */
   readonly rotulo?: string;
   readonly titulo?: string;
 }
 
 interface ValorTransicao {
-  /** Cobre a tela com a animação, chama `aoCobrir` (troca de tela) e revela a tela nova. */
   executar(tipo: TipoTransicao, aoCobrir: () => void, opcoes?: OpcoesTransicao): void;
 }
 
-/** Duração de cada fase (ms). O progresso vai de 0 a 1 (cobrir), 1 a 2 (segurar) e 2 a 3 (revelar). */
 const TEMPOS: Readonly<Record<TipoTransicao, Tempos>> = {
   portal: { cobrir: 950, segurar: 1050, revelar: 750 },
   duelo: { cobrir: 650, segurar: 950, revelar: 550 },
@@ -46,7 +43,6 @@ interface Ativa {
 
 const Contexto = createContext<ValorTransicao | null>(null);
 
-/** Transições animadas entre telas: portal das eras, entrada do duelo e fade simples. */
 export function TransicaoProvider({ children }: { children: ReactNode }) {
   const { config } = useConfiguracoes();
   const [ativa, setAtiva] = useState<Ativa | null>(null);
@@ -85,7 +81,7 @@ export function useTransicao(): ValorTransicao {
   return valor;
 }
 
-// ---------------------------------------------------------------- motor das camadas
+// motor das camadas
 
 interface Registro {
   readonly elemento: HTMLElement;
@@ -93,19 +89,12 @@ interface Registro {
 }
 
 interface Controle {
-  /** Navegador: cada camada se registra e o motor anima todas juntas. Devolve a função que desfaz o registro. */
   registrar(registro: Registro): () => void;
-  /** Celular: progresso de 0 a 3 que as camadas interpolam. */
   readonly progresso: Animated.Value;
 }
 
 const ControleContexto = createContext<Controle | null>(null);
 
-/**
- * Roda a transição. No navegador: a ida (cobrir + segurar) é uma animação só, que a GPU toca
- * mesmo enquanto a tela nova está sendo montada; a volta só começa depois que a tela nova
- * já foi desenhada, então nunca aparece a tela antiga nem um quadro vazio.
- */
 function Sobreposicao({ ativa, aoTerminar }: { ativa: Ativa; aoTerminar: () => void }) {
   const [progresso] = useState(() => new Animated.Value(0));
   const registros = useRef<Registro[]>([]);
@@ -154,8 +143,7 @@ function rodarNoNavegador(registros: readonly Registro[], t: Tempos, aoCobrir: (
 
   const cobriu = setTimeout(() => {
     aoCobrir();
-    // A tela nova já foi montada e pintada por baixo quando os quadros voltam a sair no ritmo
-    // normal (3 seguidos com menos de 30 ms): a GPU terminou de desenhá-la. Espera no máximo 900 ms.
+    // espera a tela nova terminar de desenhar (3 quadros seguidos < 30 ms), no máximo 900 ms
     const pintou = new Promise<void>((pronto) => {
       const inicio = performance.now();
       let anterior = inicio;
@@ -203,7 +191,6 @@ function rodarNoCelular(progresso: Animated.Value, t: Tempos, aoCobrir: () => vo
   };
 }
 
-/** Uma camada da transição. `trilhas` usam o progresso de 0 a 3 como eixo. */
 function Camada({ trilhas, style, children }: { trilhas: Trilhas; style?: StyleProp<ViewStyle>; children?: ReactNode }) {
   return NA_WEB ? (
     <CamadaWeb trilhas={trilhas} style={style}>
@@ -246,7 +233,7 @@ function CamadaNativa({ trilhas, style, children }: { trilhas: Trilhas; style?: 
 
 const faixa = (inputRange: number[], outputRange: number[]) => ({ inputRange, outputRange });
 
-// ---------------------------------------------------------------- portal
+// portal
 
 const RAIOS = Array.from({ length: 40 }, (_, i) => {
   const rnd = aleatorioComSemente(900 + i);
@@ -319,7 +306,7 @@ function CamadaPortal({ opcoes }: { opcoes: OpcoesTransicao }) {
   );
 }
 
-// ---------------------------------------------------------------- duelo
+// duelo
 
 const FAIXAS = 9;
 const ESTATICA = (() => {

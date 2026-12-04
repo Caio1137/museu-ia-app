@@ -1,11 +1,5 @@
 import type { Periodo } from '../models/tipos';
 
-/**
- * Identidade visual do jogo: o museu à noite.
- * Fundo de tinta azul-noite, molduras em latão, brilho ciano da memória da IAra,
- * âmbar da lanterna do Nico e vermelho do Ruído. Cada era tem sua própria luz.
- * Contrastes de texto conferidos para o nível AA sobre os fundos escuros.
- */
 export const cores = {
   noite: '#0B0E1A',
   noite2: '#141A2E',
@@ -47,7 +41,6 @@ export const corDaEra: Readonly<Record<Periodo, PaletaEra>> = {
   5: { principal: '#C77DFF', fundo: '#1C0F38', fundo2: '#080414', brilho: '#E6C2FF' },
 };
 
-/** Famílias carregadas em App.tsx com expo-font. */
 export const fontes = {
   titulo: 'Cinzel_700Bold',
   tituloPesado: 'Cinzel_900Black',
@@ -70,11 +63,6 @@ export const espaco = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const
 
 export const raio = { sm: 6, md: 10, lg: 16, total: 999 } as const;
 
-/** Altura mínima de qualquer alvo de toque (acessibilidade: 44 a 48 px). */
 export const ALVO_TOQUE_MINIMO = 48;
 
-/** Largura máxima de conteúdo de leitura em telas grandes. */
 export const LARGURA_MAXIMA = 1040;
-
-/** Proporção do "palco" onde as cenas são desenhadas (viewBox 1200 x 900). */
-export const PALCO = { largura: 1200, altura: 900 } as const;

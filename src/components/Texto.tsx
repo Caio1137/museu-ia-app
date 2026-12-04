@@ -20,7 +20,6 @@ const BASE: Readonly<Record<Variante, TextStyle & { fontSize: number; lineHeight
   rotulo: { fontFamily: fontes.corpoForte, fontSize: 13, lineHeight: 18, color: cores.latao, letterSpacing: 1.6, textTransform: 'uppercase' },
 };
 
-/** Texto com a tipografia do jogo; respeita o tamanho de texto escolhido nas configurações. */
 export function Texto({ variante = 'corpo', cor, centralizado, style, ...resto }: Props) {
   const { escala } = useConfiguracoes();
   const base = BASE[variante];

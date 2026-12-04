@@ -14,7 +14,6 @@ import { corDaEra, cores, espaco, fontes } from '../theme/tema';
 
 const ELENCO: readonly ('nico' | 'iara' | GuardiaoId)[] = ['nico', 'iara', 'bento', 'valvula', 'patinha', 'byte', 'lumen'];
 
-/** Créditos do jogo e todas as fontes históricas (requisito 3.1.4 do projeto). */
 export function CreditosScreen({ navigation }: PropsTela<'Creditos'>) {
   useRegistrarVisita('CREDITOS');
   const { textos, historia, config } = useConfiguracoes();

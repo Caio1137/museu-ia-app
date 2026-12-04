@@ -7,17 +7,8 @@ import { Movimento, onda, piscada, reta, type Faixa } from '../componentes/Movim
 import { ANCORAS, NOS_REDE } from './CenasEras';
 import { aleatorioComSemente, engrenagem, pontosEspalhados } from './formas';
 
-/**
- * O que se mexe em cada sala: engrenagens, pêndulo, chamas, chuva e neve nas janelas,
- * rolos de fita, luzes piscando, cursores, pacotes de rede, LEDs dos servidores.
- * Cada peça é um Movimento: no navegador quem anima é a GPU, sem custo de JavaScript por quadro.
- * As peças usam poucos ritmos em comum (os "relógios" abaixo), então continuam sincronizadas.
- */
-
-/** Duração (ms) de cada relógio. */
 type Relogio = number;
 
-/** Tremulação irregular (chamas, lâmpadas), sempre igual para a mesma semente. */
 function tremula(semente: number, min: number, max: number): Faixa {
   const rnd = aleatorioComSemente(semente);
   const inputRange = Array.from({ length: 17 }, (_, i) => i / 16);
@@ -25,7 +16,6 @@ function tremula(semente: number, min: number, max: number): Faixa {
   return { inputRange, outputRange };
 }
 
-/** Aparece no começo do trajeto e some no fim (pacotes e sinais viajando). */
 const SUMIR_NAS_PONTAS: Faixa = { inputRange: [0, 0.1, 0.9, 1], outputRange: [0, 1, 1, 0] };
 
 interface PropsPeca {
@@ -37,7 +27,6 @@ interface PropsPeca {
   readonly children?: ReactNode;
 }
 
-/** Peça girando em torno do próprio centro (x, y). */
 function Girando({ camera, x, y, raio, rel, voltas, children }: { camera: Camera; x: number; y: number; raio: number; rel: Relogio; voltas: number; children: ReactNode }) {
   return (
     <Movimento pointerEvents="none" duracao={rel} trilhas={{ rotate: reta(0, voltas * 360) }} style={caixaNaTela(camera, x - raio, y - raio, raio * 2, raio * 2)}>
@@ -48,7 +37,6 @@ function Girando({ camera, x, y, raio, rel, voltas, children }: { camera: Camera
   );
 }
 
-/** Luz redonda que pisca (LED, lâmpada do painel). */
 function Led({ camera, x, y, tamanho, cor, rel, fase, duracao = 0.5, brilho = true }: { camera: Camera; x: number; y: number; tamanho: number; cor: string; rel: Relogio; fase: number; duracao?: number; brilho?: boolean }) {
   const t = tamanho * camera.escala;
   return (
@@ -65,7 +53,6 @@ function Led({ camera, x, y, tamanho, cor, rel, fase, duracao = 0.5, brilho = tr
   );
 }
 
-/** Brilho de chama ou lâmpada, que tremula. */
 function Brilho({ camera, x, y, tamanho, cor, rel, semente, min = 0.55, max = 1 }: { camera: Camera; x: number; y: number; tamanho: number; cor: string; rel: Relogio; semente: number; min?: number; max?: number }) {
   const id = `brilho${semente}`;
   return (
@@ -89,7 +76,6 @@ function Brilho({ camera, x, y, tamanho, cor, rel, semente, min = 0.55, max = 1 
   );
 }
 
-/** Chama de vela: a gota de fogo estica e encolhe. */
 function Chama({ camera, x, y, tamanho, rel, semente }: { camera: Camera; x: number; y: number; tamanho: number; rel: Relogio; semente: number }) {
   const altura = tamanho * 0.28;
   const largura = altura * 0.55;
@@ -111,7 +97,6 @@ function Chama({ camera, x, y, tamanho, rel, semente }: { camera: Camera; x: num
   );
 }
 
-/** Algo caindo em loop dentro de uma janela (chuva ou neve). */
 function Precipitacao({ camera, x, y, largura, altura, rel, tipo, semente }: PropsPeca & { rel: Relogio; tipo: 'chuva' | 'neve'; semente: number }) {
   const caixa = caixaNaTela(camera, x, y, largura, altura);
   const pontos = pontosEspalhados(tipo === 'chuva' ? 26 : 34, semente, { x: 0, y: 0, largura, altura });
@@ -137,7 +122,6 @@ function Precipitacao({ camera, x, y, largura, altura, rel, tipo, semente }: Pro
   );
 }
 
-/** Raios de um rolo de fita ou de um carretel. */
 function Raios({ raio, cor }: { raio: number; cor: string }) {
   return (
     <>
@@ -150,7 +134,6 @@ function Raios({ raio, cor }: { raio: number; cor: string }) {
   );
 }
 
-/** Ponteiros de relógio: o das horas parado, o dos minutos (ou segundos) girando. */
 function Ponteiros({ camera, x, y, raio, rel, cor }: { camera: Camera; x: number; y: number; raio: number; rel: Relogio; cor: string }) {
   return (
     <>
@@ -167,7 +150,7 @@ function Ponteiros({ camera, x, y, raio, rel, cor }: { camera: Camera; x: number
   );
 }
 
-// ---------------------------------------------------------------- eras
+// eras
 
 function VidaEra1({ camera, r }: { camera: Camera; r: Relogios }) {
   const a = ANCORAS.era1;
@@ -426,10 +409,6 @@ const VIDAS: Readonly<Record<Periodo, (props: { camera: Camera; r: Relogios }) =
   5: VidaEra5,
 };
 
-/**
- * Camada de animações por cima do cenário de uma era. Memorizada: só se refaz quando
- * a câmera muda de verdade (tamanho da tela), não a cada fala do diálogo.
- */
 export const VidaEra = memo(
   function VidaEra({ periodo, camera }: { periodo: Periodo; camera: Camera }) {
     const Vida = VIDAS[periodo];
@@ -442,12 +421,10 @@ export const VidaEra = memo(
   (a, b) => a.periodo === b.periodo && mesmaCamera(a.camera, b.camera),
 );
 
-/** Duas câmeras mostram exatamente a mesma coisa? */
 export function mesmaCamera(a: Camera, b: Camera): boolean {
   return a.viewBox === b.viewBox && a.largura === b.largura && a.altura === b.altura;
 }
 
-/** Desenha a elipse de sombra no chão sob um personagem (ajuda a "pisar" no cenário). */
 export function SombraNoChao({ camera, x, y, largura }: { camera: Camera; x: number; y: number; largura: number }) {
   return (
     <View pointerEvents="none" style={caixaNaTela(camera, x - largura / 2, y - 14, largura, 28)}>

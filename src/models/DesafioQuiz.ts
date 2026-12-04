@@ -7,7 +7,7 @@ export interface RespostaQuiz {
   readonly alternativa: number;
 }
 
-/** Checkpoint de perguntas de múltipla escolha, com dica e explicação educativa. */
+// duelo: cada pergunta vale pontos, menos se pediu dica
 export class DesafioQuiz extends Desafio<RespostaQuiz> {
   private readonly perguntas: readonly PerguntaQuiz[];
 

@@ -20,12 +20,9 @@ interface ValorProgresso {
   reiniciar(): Promise<void>;
 }
 
+// progresso do jogador disponível para todas as telas (salvo no aparelho)
 const ContextoProgresso = createContext<ValorProgresso | null>(null);
 
-/**
- * Estado global do jogo. Carrega o progresso salvo no aparelho, abre a sessão anônima
- * e grava cada mudança de volta. As telas leem e alteram o estado só por aqui.
- */
 export function ProgressoProvider({ children }: { readonly children: ReactNode }) {
   const [estado, despachar] = useReducer(progressoReducer, ESTADO_INICIAL);
   const [carregado, setCarregado] = useState(false);
@@ -66,7 +63,6 @@ export function ProgressoProvider({ children }: { readonly children: ReactNode }
 
   const concluirFinal = useCallback((resultado: ResultadoEra) => despachar({ tipo: 'CONCLUIR_FINAL', resultado }), []);
 
-  /** Apaga o progresso e começa uma sessão nova (outro visitante, por exemplo). */
   const reiniciar = useCallback(async () => {
     await apagarSessao();
     const novaSessao = await criarSessao();

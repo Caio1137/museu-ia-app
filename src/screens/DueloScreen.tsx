@@ -27,20 +27,14 @@ import { useQuizViewModel } from '../viewmodels/useQuizViewModel';
 
 const NUMERAIS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
-/** Altura da barra de vida do Ruído, com o rótulo e o espaço até ele. */
 const ALTURA_BARRA_RUIDO = 40;
 
-/**
- * Tamanho do Ruído conforme o espaço que sobra na arena: grande quando a tela está folgada,
- * menor quando a pergunta, as cartas e a explicação ocupam mais altura.
- */
 function tamanhoDoRuido(alturaArena: number, largo: boolean): number {
   const maximo = largo ? 230 : 160;
   if (alturaArena <= 0) return maximo;
   return Math.max(TAMANHO_MINIMO_RUIDO, Math.min(maximo, alturaArena - ALTURA_BARRA_RUIDO - 8));
 }
 const TAMANHO_MINIMO_RUIDO = 84;
-/** Altura mínima da arena: abaixo disso, em vez de espremer o Ruído, a tela inteira diminui o zoom. */
 const ARENA_MINIMA = ALTURA_BARRA_RUIDO + TAMANHO_MINIMO_RUIDO + 8;
 
 type Estado = PressableStateCallbackType & { hovered?: boolean };
@@ -152,8 +146,7 @@ export function DueloScreen({ navigation, route }: PropsTela<'Duelo'>) {
     }
   }
 
-  // ---- encaixe na tela: nunca há rolagem. A arena do Ruído encolhe primeiro; se ainda faltar
-  // altura (tela baixa, explicação longa), o duelo inteiro diminui de escala até caber.
+  // sem rolagem: primeiro encolhe a arena do Ruído, se não der diminui a escala do duelo
   const margemVertical = insets.top + espaco.sm + insets.bottom + espaco.md;
   const necessario = margemVertical + alturaTopo + ARENA_MINIMA + alturaBaixo + espaco.md * 2;
   const escala = alturaBaixo > 0 ? Math.min(1, height / necessario) : 1;
@@ -399,7 +392,7 @@ const estilos = StyleSheet.create({
   textoLute: { fontSize: 78, color: '#FFFFFF', letterSpacing: 6 },
   faixaAbertura: { position: 'absolute', left: 0, right: 0, top: '50%', height: 150, marginTop: -75, backgroundColor: 'rgba(40,2,12,0.85)', borderTopWidth: 2, borderBottomWidth: 2, borderColor: cores.ruido },
   cenaFundo: { opacity: 0.5 },
-  // O palco tem sempre a largura da tela; quando precisa diminuir, encolhe a partir do topo e fica centralizado.
+  // quando diminui, encolhe a partir do topo e fica centralizado
   palco: { position: 'absolute', top: 0, left: 0, right: 0, paddingHorizontal: espaco.lg, transformOrigin: 'top center' },
   topo: { flexDirection: 'row', alignItems: 'center', gap: espaco.md, marginBottom: espaco.md },
   tituloDuelo: { fontFamily: fontes.titulo, fontSize: 16, letterSpacing: 1, flex: 1 },

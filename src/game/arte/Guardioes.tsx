@@ -10,7 +10,6 @@ function Membro({ d, cor, largura = 11 }: { d: string; cor: string; largura?: nu
   );
 }
 
-/** Bento, autômato vitoriano de latão: cartola, monóculo e um relógio no peito. viewBox 0 0 200 260. */
 export function DesenhoBento({ uid }: { uid: string }) {
   return (
     <G>
@@ -75,7 +74,6 @@ export function DesenhoBento({ uid }: { uid: string }) {
   );
 }
 
-/** Válvula, robô dos anos 1950: a cabeça é uma grande válvula termiônica acesa. viewBox 0 0 200 260. */
 export function DesenhoValvula({ uid }: { uid: string }) {
   return (
     <G>
@@ -135,7 +133,6 @@ export function DesenhoValvula({ uid }: { uid: string }) {
   );
 }
 
-/** Patinha, robô-pato inspirado no Patinho Feio (USP, 1972), com broche do Brasil. viewBox 0 0 200 260. */
 export function DesenhoPatinha({ uid }: { uid: string }) {
   return (
     <G>
@@ -189,7 +186,6 @@ export function DesenhoPatinha({ uid }: { uid: string }) {
   );
 }
 
-/** Byte, cão-robô dos anos 1990: cabeça de monitor CRT, orelhas de disquete, rabo de cabo de rede. viewBox 0 0 200 260. */
 export function DesenhoByte({ uid }: { uid: string }) {
   return (
     <G>
@@ -257,7 +253,6 @@ export function DesenhoByte({ uid }: { uid: string }) {
   );
 }
 
-/** Lumen, uma água-viva de luz feita de redes neurais. viewBox 0 0 200 260. */
 export function DesenhoLumen({ uid }: { uid: string }) {
   const nos = [
     [72, 96], [92, 76], [118, 78], [134, 100], [100, 100], [84, 112], [116, 114], [100, 62],

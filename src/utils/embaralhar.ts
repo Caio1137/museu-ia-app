@@ -1,7 +1,4 @@
-/**
- * Embaralha uma lista de forma determinística a partir de uma semente (Fisher-Yates).
- * Função pura: devolve uma cópia nova e não altera a lista original.
- */
+// embaralha sempre igual para a mesma semente
 export function embaralhar<T>(itens: readonly T[], semente: number): T[] {
   const copia = [...itens];
   const aleatorio = geradorComSemente(semente);
@@ -12,7 +9,6 @@ export function embaralhar<T>(itens: readonly T[], semente: number): T[] {
   return copia;
 }
 
-/** Gerador pseudoaleatório simples (mulberry32): mesma semente, mesma sequência. */
 function geradorComSemente(semente: number): () => number {
   let estado = semente >>> 0;
   return () => {

@@ -20,7 +20,6 @@ const TEMA: Theme = {
   colors: { ...DarkTheme.colors, background: cores.noite, card: cores.noite, primary: cores.latao, text: cores.texto },
 };
 
-/** Raiz do jogo: fontes, configurações, progresso, menus do sistema e navegação. */
 export default function App() {
   const [cinzel] = useCinzel({ Cinzel_700Bold, Cinzel_900Black });
   const [inter] = useInter({ Inter_400Regular, Inter_600SemiBold, Inter_700Bold });

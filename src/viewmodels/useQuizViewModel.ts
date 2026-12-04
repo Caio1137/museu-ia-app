@@ -8,7 +8,7 @@ import { useProgresso } from './ProgressoContext';
 
 export type EtapaQuiz = 'respondendo' | 'feedback' | 'resumo';
 
-/** ViewModel do checkpoint de uma era: controla pergunta atual, dica, resposta, feedback e resumo. */
+// ViewModel do duelo: pergunta atual, dica, resposta e resultado
 export function useQuizViewModel(periodo: Periodo) {
   const { concluirEra } = useProgresso();
   const { config } = useConfiguracoes();
@@ -22,7 +22,6 @@ export function useQuizViewModel(periodo: Periodo) {
   const [resultadoAtual, setResultadoAtual] = useState<Resultado | null>(null);
   const [resultados, setResultados] = useState<readonly Resultado[]>([]);
   const [etapa, setEtapa] = useState<EtapaQuiz>('respondendo');
-  /** Momento em que a pergunta atual apareceu, para medir o tempo de resposta. */
   const inicioDaPergunta = useRef(0);
 
   const pergunta = desafio.pergunta(indice);
@@ -49,7 +48,6 @@ export function useQuizViewModel(periodo: Periodo) {
     analytics.registrar({ tipoEvento: 'DICA_USADA', tela, periodo, desafioId: desafio.id, conteudoId: pergunta.id });
   }
 
-  /** Avalia a alternativa escolhida e devolve o resultado (ou null se não havia o que confirmar). */
   function confirmar(): Resultado | null {
     if (etapa !== 'respondendo' || selecionada === null) {
       return null;

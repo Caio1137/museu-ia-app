@@ -27,7 +27,6 @@ import { useLinhaDoTempoViewModel } from '../viewmodels/useLinhaDoTempoViewModel
 
 type Fase = 'chegada' | 'montagem' | 'desfecho';
 
-/** Anéis do vórtice girando devagar atrás de tudo. */
 function Vortice({ cor }: { cor: string }) {
   const { width, height } = useWindowDimensions();
   const d = Math.hypot(width, height);
@@ -59,7 +58,6 @@ function Vortice({ cor }: { cor: string }) {
   );
 }
 
-/** O Núcleo do Ruído: o desafio final de reordenar a linha do tempo da memória da IAra. */
 export function NucleoScreen({ navigation }: PropsTela<'Nucleo'>) {
   const vm = useLinhaDoTempoViewModel();
   const { textos, historia } = useConfiguracoes();
@@ -263,7 +261,6 @@ interface PropsFragmento {
   readonly rotuloBrasil: string;
 }
 
-/** Fragmento de memória da linha do tempo, com setas (alternativa acessível ao arrastar). */
 function Fragmento({ carta, posicao, podeSubir, podeDescer, aoSubir, aoDescer, rotuloSubir, rotuloDescer, rotuloBrasil }: PropsFragmento) {
   return (
     <View style={estilos.fragmento}>

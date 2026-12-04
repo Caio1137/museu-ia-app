@@ -1,9 +1,5 @@
-/** Utilitários de desenho: funções puras que geram caminhos SVG e números determinísticos. */
-
-/** Cor do contorno de nanquim usado em todos os personagens. */
 export const NANQUIM = '#0A0B16';
 
-/** Gerador pseudoaleatório com semente: o mesmo desenho sai igual em toda renderização. */
 export function aleatorioComSemente(semente: number): () => number {
   let s = semente % 2147483647;
   if (s <= 0) s += 2147483646;
@@ -13,7 +9,6 @@ export function aleatorioComSemente(semente: number): () => number {
   };
 }
 
-/** Caminho de uma engrenagem com `dentes` dentes. */
 export function engrenagem(cx: number, cy: number, raio: number, dentes: number, profundidade = raio * 0.22): string {
   const pontos: string[] = [];
   const passo = (Math.PI * 2) / (dentes * 4);
@@ -25,7 +20,6 @@ export function engrenagem(cx: number, cy: number, raio: number, dentes: number,
   return `M${pontos.join(' L')} Z`;
 }
 
-/** Contorno irregular (bolha espinhosa) ao redor de um centro, usado no Ruído e em estática. */
 export function contornoIrregular(cx: number, cy: number, raio: number, variacao: number, pontos: number, semente: number): string {
   const rnd = aleatorioComSemente(semente);
   const partes: string[] = [];
@@ -37,7 +31,6 @@ export function contornoIrregular(cx: number, cy: number, raio: number, variacao
   return `M${partes.join(' L')} Z`;
 }
 
-/** Lista de pontos espalhados numa área, para estrelas, poeira e luzes. */
 export function pontosEspalhados(
   quantidade: number,
   semente: number,

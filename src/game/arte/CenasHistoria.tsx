@@ -4,7 +4,6 @@ import type { CenaHistoria } from '../../data/historia';
 import { corDaEra } from '../../theme/tema';
 import { contornoIrregular, pontosEspalhados } from './formas';
 
-/** Fachada do museu, à noite na tempestade ou ao amanhecer. Palco 1200 x 900. */
 function CenaMuseuDesenho({ amanhecer = false, letreiro = true }: { amanhecer?: boolean; letreiro?: boolean }) {
   const chuva = pontosEspalhados(90, 9, { x: 0, y: 0, largura: 1260, altura: 900 });
   const estrelas = pontosEspalhados(50, 4, { x: 0, y: 0, largura: 1200, altura: 360 });
@@ -98,7 +97,6 @@ function CenaMuseuDesenho({ amanhecer = false, letreiro = true }: { amanhecer?: 
   );
 }
 
-/** Saguão do museu no escuro. `alerta` acende a luz vermelha de emergência e as faíscas. */
 function CenaSaguaoDesenho({ alerta = false, holograma = false }: { alerta?: boolean; holograma?: boolean }) {
   return (
     <G>
@@ -159,7 +157,6 @@ function CenaSaguaoDesenho({ alerta = false, holograma = false }: { alerta?: boo
   );
 }
 
-/** Corredor com os cinco portais das eras acesos. */
 function CenaPortaisDesenho() {
   const portais = [1, 2, 3, 4, 5] as const;
   return (
@@ -203,7 +200,6 @@ function CenaPortaisDesenho() {
   );
 }
 
-/** O Núcleo do Ruído: um vazio com anéis de estática girando em volta. */
 function CenaNucleoDesenho({ restaurado = false, comAneis = true, comCentro = true }: { restaurado?: boolean; comAneis?: boolean; comCentro?: boolean }) {
   const fragmentos = pontosEspalhados(60, 31, { x: 0, y: 0, largura: 1200, altura: 900 });
   const cor = restaurado ? '#5CF2E8' : '#FF3B5C';
@@ -227,7 +223,6 @@ function CenaNucleoDesenho({ restaurado = false, comAneis = true, comCentro = tr
   );
 }
 
-/** Escolhe o cenário de cada painel do prólogo e do epílogo. */
 function CenaDaHistoriaDesenho({ cena }: { cena: CenaHistoria }) {
   switch (cena) {
     case 'tempestade':
@@ -247,9 +242,6 @@ function CenaDaHistoriaDesenho({ cena }: { cena: CenaHistoria }) {
   }
 }
 
-/* Versões memorizadas: os cenários são grandes e não mudam enquanto a tela re-renderiza (falas, cliques). */
 export const CenaMuseu = memo(CenaMuseuDesenho);
-export const CenaSaguao = memo(CenaSaguaoDesenho);
-export const CenaPortais = memo(CenaPortaisDesenho);
 export const CenaNucleo = memo(CenaNucleoDesenho);
 export const CenaDaHistoria = memo(CenaDaHistoriaDesenho);

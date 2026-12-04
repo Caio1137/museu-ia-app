@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import { cores, fontes } from '../../theme/tema';
 
-/** Barra de vida/luz animada, com segmentos. `valor` vai de 0 a 1. */
 export function BarraVida({ rotulo, valor, cor, segmentos = 3 }: { rotulo: string; valor: number; cor: string; segmentos?: number }) {
   const [animado] = useState(() => new Animated.Value(valor));
 

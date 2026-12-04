@@ -8,11 +8,9 @@ interface Props {
   readonly children: ReactNode;
   readonly tom?: Tom;
   readonly style?: StyleProp<ViewStyle>;
-  /** Cor dos losangos dos cantos. */
   readonly corCanto?: string;
 }
 
-/** Painel com moldura dupla e cantos em losango, como uma placa de museu. */
 export function Moldura({ children, tom = 'escuro', style, corCanto }: Props) {
   const canto = corCanto ?? (tom === 'pergaminho' ? '#8C6B3A' : COR_CANTO[tom]);
   return (

@@ -1,7 +1,3 @@
-/**
- * Garante que o conteúdo real do museu (eras.json e eras.en.json) está válido e coerente.
- * Rode `npm test` depois de editar o conteúdo: se algo quebrar, o teste aponta onde.
- */
 import { GUARDIAO_DA_ERA, HISTORIAS } from '../data/historia';
 import dadosEn from '../data/eras.en.json';
 import dadosPt from '../data/eras.json';

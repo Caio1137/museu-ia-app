@@ -3,7 +3,6 @@ import { cores, espaco, fontes, raio } from '../theme/tema';
 
 type Tipo = 'brasil' | 'concluida' | 'bloqueada' | 'neutra' | 'era';
 
-/** Selo curto de status. Sempre com texto, para não depender só da cor. */
 export function Etiqueta({ texto, tipo = 'neutra', cor }: { readonly texto: string; readonly tipo?: Tipo; readonly cor?: string }) {
   if (tipo === 'brasil') {
     return (

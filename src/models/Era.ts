@@ -1,10 +1,7 @@
 import { DesafioQuiz } from './DesafioQuiz';
 import type { EraConteudo, Ficha, Periodo } from './tipos';
 
-/**
- * Uma era (período histórico) do museu. Encapsula o conteúdo vindo do JSON e expõe
- * apenas leitura, além de operações de consulta sobre as fichas.
- */
+// uma era do museu, montada a partir do JSON de conteúdo
 export class Era {
   constructor(private readonly conteudo: EraConteudo) {}
 

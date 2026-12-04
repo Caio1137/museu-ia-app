@@ -1,7 +1,6 @@
 import { createNavigationContainerRef, StackActions } from '@react-navigation/native';
 import type { RotasApp } from './rotas';
 
-/** Referência global da navegação, para menus que ficam fora das telas (pausa, configurações). */
 export const navegacao = createNavigationContainerRef<RotasApp>();
 
 export function irParaMapa(): void {

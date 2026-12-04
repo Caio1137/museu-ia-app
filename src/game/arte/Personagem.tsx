@@ -17,7 +17,6 @@ interface PropsDesenho {
   readonly ferido: boolean;
 }
 
-/** Jeito de se mexer parado: subida e descida (px), período (ms), balanço (graus) e respiração (escala). */
 interface Vida {
   readonly bob: number;
   readonly periodo: number;
@@ -26,14 +25,10 @@ interface Vida {
 }
 
 interface Registro {
-  /** Área do corpo inteiro. */
   readonly viewBox: string;
-  /** Recorte do rosto, usado nos retratos da caixa de diálogo. */
   readonly retrato: string;
-  /** Cor de destaque do personagem (moldura e nome). */
   readonly cor: string;
   readonly Desenho: (props: PropsDesenho) => ReactElement;
-  /** Olhos fechados, desenhados por cima quando o personagem pisca. */
   readonly Palpebras: () => ReactElement;
   readonly vida: Vida;
 }
@@ -174,7 +169,6 @@ export const PERSONAGENS: Readonly<Record<PersonagemId, Registro>> = {
   },
 };
 
-/** Sequência de tremulação da chama da lanterna do Nico (opacidade e duração de cada passo, em ms). */
 const CHAMA = (() => {
   const passos = [0.95, 0.7, 1, 0.82, 0.9, 0.66, 1, 0.78];
   const duracoes = passos.map((_, i) => 70 + ((i * 53) % 110));
@@ -185,7 +179,6 @@ const CHAMA = (() => {
   return { duracao: total, faixa: { inputRange, outputRange: [passos[passos.length - 1], ...passos] } };
 })();
 
-/** Chama da lanterna do Nico, tremulando. */
 function ChamaLanterna({ largura, altura }: { largura: number; altura: number }) {
   const tamanho = largura * 0.62;
   return (
@@ -209,7 +202,6 @@ function ChamaLanterna({ largura, altura }: { largura: number; altura: number })
   );
 }
 
-/** O desenho em si. Separado e memorizado: só é refeito quando muda o que aparece nele. */
 const Figura = memo(function Figura({ id, uid, viewBox, largura, altura, estagio, ferido, espelhar, palpebras }: { id: PersonagemId; uid: string; viewBox: string; largura: number; altura: number; estagio: number; ferido: boolean; espelhar: boolean; palpebras: boolean }) {
   const registro = PERSONAGENS[id];
   const [x0, , w] = viewBox.split(' ').map(Number);
@@ -221,7 +213,6 @@ const Figura = memo(function Figura({ id, uid, viewBox, largura, altura, estagio
   );
 });
 
-/** Pontos do ciclo de piscar: cada personagem pisca num ritmo próprio, às vezes duas vezes seguidas. */
 function trilhaPiscar(periodo: number, dupla: boolean): Faixa {
   const d = 130 / periodo;
   const e = 0.0005;
@@ -243,21 +234,15 @@ const RITMO_PISCAR: Readonly<Record<PersonagemId, { periodo: number; dupla: bool
 
 interface Props {
   readonly id: PersonagemId;
-  /** Altura em pixels; a largura segue a proporção do desenho. */
   readonly altura: number;
   readonly retrato?: boolean;
-  /** Estágio da memória da IAra (0 a 5). */
   readonly estagio?: number;
   readonly ferido?: boolean;
-  /** Vira o personagem para o outro lado. */
   readonly espelhar?: boolean;
-  /** Respira, balança e pisca sozinho. */
   readonly vivo?: boolean;
-  /** Está falando agora: pula de leve no ritmo da fala. */
   readonly falando?: boolean;
 }
 
-/** Desenha qualquer personagem do jogo, de corpo inteiro ou só o rosto, parado ou vivo. */
 export const Personagem = memo(function Personagem({ id, altura, retrato = false, estagio = 0, ferido = false, espelhar = false, vivo = false, falando = false }: Props) {
   const idUnico = useId();
   const uid = `${id}${idUnico.replace(/[^a-zA-Z0-9]/g, '')}`;
@@ -271,7 +256,7 @@ export const Personagem = memo(function Personagem({ id, altura, retrato = false
   const { bob, periodo, balanco, respira } = registro.vida;
   const fator = retrato ? 0.35 : 1;
   const origem = { transformOrigin: retrato ? 'center' : 'bottom' } as const;
-  // Cada cópia do mesmo personagem começa num ponto diferente do ciclo, para não piscarem juntas.
+  // fase tirada do uid para dois personagens iguais não piscarem juntos
   const fase = (uid.split('').reduce((a, c) => a + c.charCodeAt(0), 0) % 97) / 97;
   const ritmo = RITMO_PISCAR[id];
   return (

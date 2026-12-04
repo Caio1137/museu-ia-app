@@ -3,7 +3,6 @@ import { Animated, Platform, type StyleProp, type ViewStyle } from 'react-native
 import { useConfiguracoes } from '../../configuracoes/ConfiguracoesContext';
 import { Movimento } from './Movimento';
 
-/** No navegador o driver nativo de animação não existe. */
 export const DRIVER_NATIVO = Platform.OS !== 'web';
 
 interface PropsAnimacao {
@@ -11,7 +10,6 @@ interface PropsAnimacao {
   readonly style?: StyleProp<ViewStyle>;
 }
 
-/** Sobe e desce devagar, como algo que respira ou flutua. */
 export function Flutuar({ children, style, amplitude = 7, duracao = 2800, atraso = 0 }: PropsAnimacao & { amplitude?: number; duracao?: number; atraso?: number }) {
   return (
     <Movimento style={style} duracao={duracao} atraso={atraso} curva="suave" trilhas={{ translateY: { inputRange: [0, 0.5, 1], outputRange: [0, -amplitude, 0] } }}>
@@ -20,7 +18,6 @@ export function Flutuar({ children, style, amplitude = 7, duracao = 2800, atraso
   );
 }
 
-/** Pulsa o brilho e o tamanho, para chamar a atenção (objetos interativos, portais). Parado, fica um pouco apagado. */
 export function Pulsar({ children, style, ativo = true, escala = 1.12, duracao = 1600 }: PropsAnimacao & { ativo?: boolean; escala?: number; duracao?: number }) {
   return (
     <Movimento
@@ -35,7 +32,6 @@ export function Pulsar({ children, style, ativo = true, escala = 1.12, duracao =
   );
 }
 
-/** Aparece com um leve fade e deslize ao montar. */
 export function Surgir({ children, style, atraso = 0, deslocamento = 14 }: PropsAnimacao & { atraso?: number; deslocamento?: number }) {
   return (
     <Movimento
@@ -51,7 +47,6 @@ export function Surgir({ children, style, atraso = 0, deslocamento = 14 }: Props
   );
 }
 
-/** Câmera lenta que se aproxima da cena (efeito "Ken Burns"), para ilustrações paradas ganharem movimento. */
 export function Aproximar({ children, style, escala = 1.08, duracao = 16000, deslocamento = 0 }: PropsAnimacao & { escala?: number; duracao?: number; deslocamento?: number }) {
   return (
     <Movimento
@@ -67,7 +62,6 @@ export function Aproximar({ children, style, escala = 1.08, duracao = 16000, des
   );
 }
 
-/** Tremor de impacto (golpes no duelo). Devolve o estilo animado e a função que dispara o tremor. */
 export function useTremor(intensidade = 12) {
   const { config, sistemaReduzMovimento } = useConfiguracoes();
   const [valor] = useState(() => new Animated.Value(0));
@@ -83,7 +77,6 @@ export function useTremor(intensidade = 12) {
   return { estiloTremor: { transform: [{ translateX: valor }] }, tremer };
 }
 
-/** Clarão rápido (raio, golpe). Devolve a opacidade animada e a função que dispara o clarão. */
 export function useClarao() {
   const { config, sistemaReduzMovimento } = useConfiguracoes();
   const [valor] = useState(() => new Animated.Value(0));

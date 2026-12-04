@@ -15,10 +15,6 @@ import type { PropsTela } from '../navigation/rotas';
 import { api, type InteracaoApi, type ResumoApi } from '../services/api';
 import { cores, espaco, fontes } from '../theme/tema';
 
-/**
- * Painel de demonstração: lê da API o que foi gravado no banco.
- * Serve para a apresentação (mostrar as interações registradas) e é o embrião do painel do professor.
- */
 export function PainelScreen({ navigation }: PropsTela<'Painel'>) {
   useRegistrarVisita('PAINEL');
   const { textos, config } = useConfiguracoes();

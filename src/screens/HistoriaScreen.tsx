@@ -35,7 +35,6 @@ const PARTICULAS_DA_CENA: Readonly<Record<CenaHistoria, string>> = {
 
 const GUARDIOES: readonly GuardiaoId[] = ['bento', 'valvula', 'patinha', 'byte', 'lumen'];
 
-/** Quem aparece em cada cena da história. */
 function Elenco({ cena, altura, falante }: { cena: CenaHistoria; altura: number; falante: FalanteId | null }) {
   const h = altura;
   const f = (id: FalanteId) => falante === id;
@@ -99,7 +98,6 @@ function Elenco({ cena, altura, falante }: { cena: CenaHistoria; altura: number;
   return <View style={estilos.linhaElenco}>{blocos[cena]}</View>;
 }
 
-/** Prólogo e epílogo: cenas ilustradas em tela cheia com diálogo. */
 export function HistoriaScreen({ navigation, route }: PropsTela<'Historia'>) {
   const { parte } = route.params;
   const { historia, textos } = useConfiguracoes();

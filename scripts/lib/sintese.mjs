@@ -1,33 +1,22 @@
-/**
- * Motor de síntese do jogo: notas, osciladores, envelopes, filtros, reverberação,
- * instrumentos e gravação em WAV ou MP3. Tudo é calculado aqui, amostra por amostra,
- * sem nenhum arquivo de áudio de terceiros.
- *
- * Usado por gerar-audio.mjs (trilhas e efeitos) e gerar-vozes.mjs (tratamento das vozes).
- */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const DOIS_PI = 2 * Math.PI;
 
-// ---------------------------------------------------------------- notas
+// notas
 
 const NOTAS = { C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 };
 
-/** Número MIDI de uma nota escrita como "A4", "C#5" ou "Bb3". */
 export function midi(nome) {
   const m = /^([A-G](?:#|b)?)(-?\d)$/.exec(nome);
   if (!m) throw new Error(`Nota inválida: ${nome}`);
   return (Number(m[2]) + 1) * 12 + NOTAS[m[1]];
 }
 
-/** Frequência em Hz de uma nota (ou devolve o próprio número). */
 export const hz = (nota) => (typeof nota === 'number' ? nota : 440 * 2 ** ((midi(nota) - 69) / 12));
 
-/** Frequência de uma nota deslocada em semitons. */
 export const semitons = (nota, n) => hz(nota) * 2 ** (n / 12);
 
-/** Gerador pseudoaleatório com semente: o mesmo áudio sai igual a cada execução. */
 export function gerador(semente = 1) {
   let s = semente >>> 0 || 1;
   return () => {
@@ -36,9 +25,8 @@ export function gerador(semente = 1) {
   };
 }
 
-// ---------------------------------------------------------------- faixa estéreo
+// faixa estéreo
 
-/** Faixa estéreo onde os instrumentos são somados. */
 export class Faixa {
   constructor(taxa, segundos) {
     this.taxa = taxa;
@@ -47,7 +35,6 @@ export class Faixa {
     this.r = new Float32Array(this.n);
   }
 
-  /** Soma um trecho mono começando em `inicio` (s), com panorâmica de -1 (esq.) a 1 (dir.). */
   colocar(inicio, mono, { pan = 0, vol = 1 } = {}) {
     const i0 = Math.round(inicio * this.taxa);
     const a = ((Math.max(-1, Math.min(1, pan)) + 1) * Math.PI) / 4;
@@ -60,7 +47,6 @@ export class Faixa {
     }
   }
 
-  /** Soma um trecho estéreo. */
   colocarEstereo(inicio, l, r, vol = 1) {
     const i0 = Math.round(inicio * this.taxa);
     const fim = Math.min(l.length, this.n - i0);
@@ -70,7 +56,6 @@ export class Faixa {
     }
   }
 
-  /** Soma outra faixa inteira (por exemplo, um barramento de efeitos). */
   somar(outra, vol = 1) {
     const n = Math.min(this.n, outra.n);
     for (let i = 0; i < n; i++) {
@@ -80,7 +65,7 @@ export class Faixa {
   }
 }
 
-// ---------------------------------------------------------------- osciladores
+// osciladores
 
 function polyBlep(t, dt) {
   if (t < dt) {
@@ -94,7 +79,6 @@ function polyBlep(t, dt) {
   return 0;
 }
 
-/** Oscilador com fase própria; `proximo(freq)` devolve a próxima amostra. */
 export class Oscilador {
   constructor(taxa, forma = 'seno', fase = 0) {
     this.taxa = taxa;
@@ -132,9 +116,8 @@ export class Oscilador {
   }
 }
 
-// ---------------------------------------------------------------- envelopes
+// envelopes
 
-/** Envelope ADSR: ataque, decaimento, sustentação e liberação (em segundos; s de 0 a 1). */
 export function adsr(t, dur, { a = 0.01, d = 0.1, s = 0.8, r = 0.2 } = {}) {
   const nivel = (x) => {
     if (x < a) return x / a;
@@ -146,9 +129,8 @@ export function adsr(t, dur, { a = 0.01, d = 0.1, s = 0.8, r = 0.2 } = {}) {
   return tr < r ? nivel(dur) * (1 - tr / r) : 0;
 }
 
-// ---------------------------------------------------------------- filtros
+// filtros
 
-/** Filtro de estado variável (topologia TPT, estável com corte variando a cada amostra). */
 export class FiltroSVF {
   constructor(taxa) {
     this.taxa = taxa;
@@ -156,7 +138,6 @@ export class FiltroSVF {
     this.ic2 = 0;
   }
 
-  /** `res` de 0 (suave) a 0.95 (ressonante). Modos: lp, hp, bp, notch. */
   processar(v0, corte, res = 0.2, modo = 'lp') {
     const g = Math.tan((Math.PI * Math.min(Math.max(corte, 10), this.taxa * 0.45)) / this.taxa);
     const k = 2 - 2 * Math.min(res, 0.98);
@@ -175,7 +156,6 @@ export class FiltroSVF {
   }
 }
 
-/** Filtro biquad (fórmulas de R. Bristow-Johnson) aplicado a um vetor inteiro. */
 export function biquad(buf, taxa, tipo, freq, { q = 0.707, ganhoDb = 0 } = {}) {
   const w0 = (DOIS_PI * Math.min(freq, taxa * 0.45)) / taxa;
   const cos = Math.cos(w0);
@@ -223,7 +203,7 @@ export function biquad(buf, taxa, tipo, freq, { q = 0.707, ganhoDb = 0 } = {}) {
   return buf;
 }
 
-// ---------------------------------------------------------------- efeitos
+// efeitos
 
 class Pente {
   constructor(n) {
@@ -256,10 +236,6 @@ class PassaTudo {
 const PENTES = [1116, 1188, 1277, 1356, 1422, 1491, 1557, 1617];
 const PASSA_TUDO = [556, 441, 341, 225];
 
-/**
- * Reverberação estéreo no estilo Freeverb (8 filtros pente e 4 passa-tudo por canal).
- * Devolve só o sinal reverberado; quem chama decide quanto misturar.
- */
 export function reverberar(l, r, taxa, { sala = 0.82, amortecimento = 0.3, preAtraso = 0.02 } = {}) {
   const k = taxa / 44100;
   const criar = (desvio) => ({
@@ -287,7 +263,6 @@ export function reverberar(l, r, taxa, { sala = 0.82, amortecimento = 0.3, preAt
   return { l: sl, r: sr };
 }
 
-/** Eco pingue-pongue estéreo com filtro no retorno. Devolve só o eco. */
 export function ecoar(l, r, taxa, { tempo = 0.375, realimentacao = 0.4, corte = 3500 } = {}) {
   const atraso = Math.round(tempo * taxa);
   const n = l.length;
@@ -303,7 +278,6 @@ export function ecoar(l, r, taxa, { tempo = 0.375, realimentacao = 0.4, corte = 
   return { l: sl, r: sr };
 }
 
-/** Coro (chorus): mistura o sinal com cópias levemente atrasadas e moduladas. */
 export function coro(buf, taxa, { profundidade = 0.004, velocidade = 0.8, mistura = 0.5, base = 0.012 } = {}) {
   const saida = new Float32Array(buf.length);
   for (let i = 0; i < buf.length; i++) {
@@ -321,10 +295,8 @@ export function coro(buf, taxa, { profundidade = 0.004, velocidade = 0.8, mistur
   return saida;
 }
 
-/** Saturação suave (tangente hiperbólica normalizada). */
 export const saturar = (x, drive = 2) => Math.tanh(x * drive) / Math.tanh(drive);
 
-/** Reduz a resolução (bits) e a taxa de amostragem, como um chip antigo. */
 export function esmigalhar(buf, taxa, { bits = 8, taxaAlvo = 8000 } = {}) {
   const passo = taxa / taxaAlvo;
   const niveis = 2 ** (bits - 1);
@@ -341,11 +313,10 @@ export function esmigalhar(buf, taxa, { bits = 8, taxaAlvo = 8000 } = {}) {
   return buf;
 }
 
-// ---------------------------------------------------------------- instrumentos (devolvem trechos mono)
+// instrumentos (devolvem trechos mono)
 
 const amostras = (taxa, segundos) => new Float32Array(Math.max(1, Math.ceil(segundos * taxa)));
 
-/** Sino FM: brilho metálico que decai. `razao` 3.5 dá timbre de sino; 1.4 de vidro. */
 export function sino(taxa, f, { dur = 2, decaimento = 1.2, razao = 3.5, indice = 2.5, ataque = 0.002 } = {}) {
   const b = amostras(taxa, dur);
   for (let i = 0; i < b.length; i++) {
@@ -357,7 +328,6 @@ export function sino(taxa, f, { dur = 2, decaimento = 1.2, razao = 3.5, indice =
   return b;
 }
 
-/** Caixinha de música: lâmina de metal com harmônico agudo curto. */
 export function caixinha(taxa, f, { dur = 2.2, decaimento = 1.1 } = {}) {
   const b = amostras(taxa, dur);
   for (let i = 0; i < b.length; i++) {
@@ -368,7 +338,6 @@ export function caixinha(taxa, f, { dur = 2.2, decaimento = 1.1 } = {}) {
   return b;
 }
 
-/** Piano de feltro: parciais com leve inarmonicidade, os agudos somem primeiro. */
 export function piano(taxa, f, { dur = 1.5, liberacao = 0.35, brilho = 1 } = {}) {
   const total = dur + liberacao;
   const b = amostras(taxa, total + 0.05);
@@ -389,7 +358,6 @@ export function piano(taxa, f, { dur = 1.5, liberacao = 0.35, brilho = 1 } = {})
   return b;
 }
 
-/** Corda dedilhada (Karplus-Strong): harpa, pizzicato, cravo. */
 export function dedilhar(taxa, f, { dur = 2, brilho = 0.5, decaimento = 0.996, semente = 7 } = {}) {
   const b = amostras(taxa, dur);
   const n = Math.max(2, Math.round(taxa / f));
@@ -412,7 +380,6 @@ export function dedilhar(taxa, f, { dur = 2, brilho = 0.5, decaimento = 0.996, s
   return b;
 }
 
-/** Piano elétrico FM (som "anos 90"): par principal e um "tine" metálico curto. */
 export function pianoEletrico(taxa, f, { dur = 1.6, liberacao = 0.4 } = {}) {
   const total = dur + liberacao;
   const b = amostras(taxa, total);
@@ -426,7 +393,6 @@ export function pianoEletrico(taxa, f, { dur = 1.6, liberacao = 0.4 } = {}) {
   return b;
 }
 
-/** Sintetizador de onda serrilhada com filtro: arpejos, baixo e solos. */
 export function serra(taxa, f, { dur = 0.3, liberacao = 0.08, corte = 1800, envCorte = 2500, decCorte = 0.15, res = 0.3, forma = 'serra', detune = 0, env = { a: 0.003, d: 0.12, s: 0.6, r: 0.08 }, drive = 0, vibrato = 0 } = {}) {
   const total = dur + liberacao;
   const b = amostras(taxa, total);
@@ -446,7 +412,6 @@ export function serra(taxa, f, { dur = 0.3, liberacao = 0.08, corte = 1800, envC
   return b;
 }
 
-/** Colchão (pad) com três serrilhadas desafinadas e filtro que respira devagar. */
 export function colchao(taxa, f, { dur = 4, ataque = 1.2, liberacao = 1.8, corte = 1200, lfo = 0.12, profundidade = 0.35, forma = 'serra', semente = 1 } = {}) {
   const total = dur + liberacao;
   const b = amostras(taxa, total);
@@ -464,7 +429,6 @@ export function colchao(taxa, f, { dur = 4, ataque = 1.2, liberacao = 1.8, corte
   return b;
 }
 
-/** Coral sintético ("aah"): serrilhada com vibrato passando por formantes de vogal. */
 export function coral(taxa, f, { dur = 4, ataque = 1, liberacao = 1.5, vogal = 'a', semente = 3 } = {}) {
   const FORMANTES = { a: [730, 1090, 2440], o: [570, 840, 2410], u: [300, 870, 2240] };
   const total = dur + liberacao;
@@ -487,7 +451,6 @@ export function coral(taxa, f, { dur = 4, ataque = 1, liberacao = 1.5, vogal = '
   return b;
 }
 
-/** Órgão de válvulas: senoides somadas (como registros) com trêmulo. */
 export function orgao(taxa, f, { dur = 4, ataque = 0.25, liberacao = 0.6 } = {}) {
   const total = dur + liberacao;
   const b = amostras(taxa, total);
@@ -509,10 +472,6 @@ export function orgao(taxa, f, { dur = 4, ataque = 0.25, liberacao = 0.6 } = {})
   return b;
 }
 
-/**
- * Teremim: uma linha melódica contínua, com portamento entre as notas e vibrato.
- * `notas` = [{ nota, inicio, dur }] com tempos relativos ao começo do trecho.
- */
 export function teremim(taxa, notas, { vibrato = 0.012, portamento = 0.12 } = {}) {
   const fim = Math.max(...notas.map((n) => n.inicio + n.dur)) + 0.6;
   const b = amostras(taxa, fim);
@@ -535,7 +494,6 @@ export function teremim(taxa, notas, { vibrato = 0.012, portamento = 0.12 } = {}
   return b;
 }
 
-/** Ruído branco filtrado com envelope e corte que varia (vento, chuva, sopro). */
 export function sopro(taxa, { dur = 1, de = 400, ate = 3000, res = 0.5, modo = 'bp', env = (t, d) => Math.sin((Math.PI * t) / d), semente = 9 } = {}) {
   const b = amostras(taxa, dur);
   const rnd = gerador(semente);
@@ -549,7 +507,7 @@ export function sopro(taxa, { dur = 1, de = 400, ate = 3000, res = 0.5, modo = '
   return b;
 }
 
-// ---------------------------------------------------------------- percussão
+// percussão
 
 export function bumbo(taxa, { tom = 1, decaimento = 0.32, clique = 0.4 } = {}) {
   const b = amostras(taxa, decaimento * 2.2);
@@ -599,7 +557,6 @@ export function prato(taxa, { dur = 2.2, semente = 6 } = {}) {
   return b;
 }
 
-/** Tique de relógio: estalo curto e afinado. */
 export function tique(taxa, { f = 2600, semente = 2 } = {}) {
   const b = amostras(taxa, 0.05);
   const rnd = gerador(semente);
@@ -611,12 +568,8 @@ export function tique(taxa, { f = 2600, semente = 2 } = {}) {
   return b;
 }
 
-// ---------------------------------------------------------------- mixagem final e gravação
+// mixagem final e gravação
 
-/**
- * Ajusta o volume médio (RMS, em dBFS) sem deixar o pico estourar, aplica limitador suave
- * e faz entrada e saída em fade. Devolve o RMS final, para conferência.
- */
 export function finalizar(faixa, { pico = 0.89, entrada = 0.02, saida = 0.5, rmsDb = -18 } = {}) {
   const { l, r, taxa, n } = faixa;
   let max = 0;
@@ -641,7 +594,6 @@ export function finalizar(faixa, { pico = 0.89, entrada = 0.02, saida = 0.5, rms
   return 20 * Math.log10(Math.sqrt(final / (2 * n)) || 1e-9);
 }
 
-/** Normaliza um vetor mono para o pico desejado. */
 export function normalizar(buf, pico = 0.85) {
   let max = 0;
   for (let i = 0; i < buf.length; i++) max = Math.max(max, Math.abs(buf[i]));
@@ -652,7 +604,6 @@ export function normalizar(buf, pico = 0.85) {
 
 const paraInt16 = (v) => Math.round(Math.max(-1, Math.min(1, v)) * 32767);
 
-/** Grava WAV PCM de 16 bits. `canais` é [mono] ou [esquerda, direita]. */
 export function salvarWav(caminho, canais, taxa) {
   const n = canais[0].length;
   const nc = canais.length;
@@ -676,7 +627,6 @@ export function salvarWav(caminho, canais, taxa) {
   return out.length;
 }
 
-/** Grava MP3 com o codificador LAME em JavaScript (@breezystack/lamejs). */
 export async function salvarMp3(caminho, canais, taxa, kbps = 112) {
   const { Mp3Encoder } = await import('@breezystack/lamejs');
   const nc = canais.length;

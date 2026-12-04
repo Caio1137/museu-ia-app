@@ -20,7 +20,6 @@ import { corDaEra, cores, espaco, fontes } from '../theme/tema';
 import { pontuacaoTotal } from '../viewmodels/progressoReducer';
 import { useProgresso } from '../viewmodels/ProgressoContext';
 
-/** Certificado de conclusão, desempenho por era e confirmação do que a API registrou. */
 export function CertificadoScreen({ navigation }: PropsTela<'Certificado'>) {
   const { textos, config } = useConfiguracoes();
   const { estado } = useProgresso();

@@ -1,6 +1,5 @@
 import { caixaNaTela, enquadrar, enquadrarPanorama, FOCO_SALA, naTela } from '../game/componentes/Camera';
 
-/** O foco da sala (objetos e personagens) precisa caber inteiro entre o HUD e o painel de baixo. */
 function focoCabe(largura: number, altura: number, topo: number, base: number) {
   const camera = enquadrar(largura, altura, { topo, base });
   const cantoSuperior = naTela(camera, FOCO_SALA.x, FOCO_SALA.y);

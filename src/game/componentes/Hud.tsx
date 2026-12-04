@@ -6,7 +6,6 @@ import { useMenuSistema } from './MenuSistema';
 
 type Estado = PressableStateCallbackType & { hovered?: boolean };
 
-/** Botão redondo de latão com o ícone de pausa (três linhas). */
 export function BotaoPausa() {
   const { abrirPausa } = useMenuSistema();
   const { textos } = useConfiguracoes();
@@ -25,7 +24,6 @@ export function BotaoPausa() {
   );
 }
 
-/** Botão de voltar com seta, para telas de menu e para sair de uma era. */
 export function BotaoVoltar({ rotulo, onPress, compacto = false }: { rotulo: string; onPress: () => void; compacto?: boolean }) {
   return (
     <Pressable

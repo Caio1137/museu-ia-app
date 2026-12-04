@@ -3,7 +3,6 @@ import { engrenagem } from './formas';
 
 export type EmblemaId = 1 | 2 | 3 | 4 | 5 | 'nucleo';
 
-/** Ícone de cada portal no mapa (viewBox 0 0 100 100), desenhado na cor da era. */
 export function Emblema({ id, cor, tamanho }: { id: EmblemaId; cor: string; tamanho: number }) {
   return (
     <Svg width={tamanho} height={tamanho} viewBox="0 0 100 100">

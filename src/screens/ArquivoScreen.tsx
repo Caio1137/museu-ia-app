@@ -15,7 +15,6 @@ import { audio } from '../services/audio';
 import { corDaEra, cores, espaco, fontes, raio } from '../theme/tema';
 import { useProgresso } from '../viewmodels/ProgressoContext';
 
-/** Arquivo de Memórias: tudo o que o jogador já recuperou, organizado por era. */
 export function ArquivoScreen({ navigation }: PropsTela<'Arquivo'>) {
   useRegistrarVisita('ARQUIVO');
   const { textos, config } = useConfiguracoes();

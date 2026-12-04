@@ -5,7 +5,7 @@ import { VOZES } from '../data/vozesGeradas';
 import type { Idioma } from '../i18n/textos';
 import { audio } from './audio';
 
-/** Tom e ritmo de reserva, usados só se uma fala não tiver gravação (texto editado, por exemplo). */
+// tom e ritmo da voz do aparelho, usada quando a fala não tem áudio gravado
 const RESERVA: Readonly<Record<FalanteId, { tom: number; ritmo: number }>> = {
   narrador: { tom: 0.95, ritmo: 0.95 },
   nico: { tom: 1.05, ritmo: 1.05 },
@@ -33,15 +33,10 @@ function encerrarGravacao(): void {
   }
 }
 
-/** Chave de uma fala no manifesto de vozes gravadas. */
 export function chaveDaFala(idioma: Idioma, falante: FalanteId, texto: string): string {
   return `${idioma}|${falante}|${texto}`;
 }
 
-/**
- * Narração das falas. Cada personagem tem voz própria, gravada por scripts/gerar-vozes.mjs:
- * humanos com voz natural, robôs com efeitos. Enquanto alguém fala, a música abaixa.
- */
 export const narracao = {
   temGravacao(idioma: Idioma, falante: FalanteId, texto: string): boolean {
     return chaveDaFala(idioma, falante, texto) in VOZES;

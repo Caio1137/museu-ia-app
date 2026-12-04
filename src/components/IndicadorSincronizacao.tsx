@@ -3,7 +3,6 @@ import { useConfiguracoes } from '../configuracoes/ConfiguracoesContext';
 import { useSincronizacao } from '../hooks/useSincronizacao';
 import { cores, espaco, fontes } from '../theme/tema';
 
-/** Mostra se as interações já chegaram ao servidor (heurística de Nielsen: visibilidade do status). */
 export function IndicadorSincronizacao() {
   const { textos } = useConfiguracoes();
   const { pendentes, enviando, ultimoErro } = useSincronizacao();

@@ -4,7 +4,6 @@ import type { Periodo, TipoEvento } from '../models/tipos';
 import { api, ErroApi, type EventoApi } from './api';
 import { CHAVES, gravarJson, lerJson } from './armazenamento';
 
-/** O que uma tela informa ao registrar uma interação. O resto (sessão, eixo, horário) é preenchido aqui. */
 export interface DadosEvento {
   readonly tipoEvento: TipoEvento;
   readonly tela: string;
@@ -29,14 +28,7 @@ type Ouvinte = (status: StatusSincronizacao) => void;
 const TAMANHO_LOTE = 50;
 const ESPERAS_MS = [2000, 5000, 15000, 30000];
 
-/**
- * Registra as interações do visitante e as envia à API.
- *
- * Os eventos entram numa fila guardada no aparelho e são enviados em lotes. Sem conexão,
- * a fila espera e tenta de novo com intervalos crescentes; nada se perde se o app fechar.
- * As telas acompanham o estado da fila assinando este serviço (padrão Observer), o que
- * alimenta o indicador "progresso salvo / aguardando conexão".
- */
+// fila de eventos salva no aparelho e enviada em lotes; sem internet, tenta de novo depois
 export class AnalyticsService {
   private fila: readonly EventoApi[] = [];
   private sessaoAtual: string | null = null;
@@ -50,7 +42,6 @@ export class AnalyticsService {
   private instantaneo: StatusSincronizacao = { pendentes: 0, enviando: false, ultimoErro: null, ultimoEnvio: null };
   private filaCarregada = false;
 
-  /** Define a sessão atual e recupera eventos que ficaram guardados de outra execução. */
   async iniciar(sessaoId: string): Promise<void> {
     this.sessaoAtual = sessaoId;
     if (!this.filaCarregada) {
@@ -87,7 +78,6 @@ export class AnalyticsService {
     this.agendarEnvio(300);
   }
 
-  /** Assina mudanças de estado da fila. Devolve a função para cancelar a assinatura. */
   assinar = (ouvinte: Ouvinte): (() => void) => {
     this.ouvintes.add(ouvinte);
     return () => {
@@ -95,7 +85,6 @@ export class AnalyticsService {
     };
   };
 
-  /** Estado atual (mesmo objeto enquanto nada muda, como exige o useSyncExternalStore). */
   status = (): StatusSincronizacao => this.instantaneo;
 
   async enviarPendentes(): Promise<void> {
@@ -125,7 +114,6 @@ export class AnalyticsService {
     }
   }
 
-  /** A API exige que a sessão exista antes dos eventos; abrir sessão é idempotente. */
   private async garantirSessoes(lote: readonly EventoApi[]): Promise<void> {
     const pendentes = [...new Set(lote.map((e) => e.sessaoId))].filter((id) => !this.sessoesRegistradas.has(id));
     for (const id of pendentes) {
@@ -136,14 +124,14 @@ export class AnalyticsService {
 
   private tratarFalha(erro: unknown, lote: readonly EventoApi[]): void {
     if (erro instanceof ErroApi && erro.status === 400) {
-      // Dados inválidos não vão passar numa nova tentativa: descarta para não travar a fila.
+      // 400 não vai passar tentando de novo, então descarta para não travar a fila
       console.warn('[analytics] lote recusado pela API', erro.message, erro.campos);
       this.removerDaFila(lote);
       this.ultimoErro = 'Alguns eventos foram recusados pela API por dados inválidos.';
       return;
     }
     if (erro instanceof ErroApi && erro.status === 404) {
-      // A sessão sumiu do servidor (banco recriado, por exemplo): registra de novo na próxima tentativa.
+      // 404: a sessão sumiu do banco, registra de novo na próxima tentativa
       lote.forEach((e) => this.sessoesRegistradas.delete(e.sessaoId));
     }
     this.tentativas += 1;
@@ -176,5 +164,4 @@ export class AnalyticsService {
   }
 }
 
-/** Instância única usada pelo app inteiro. */
 export const analytics = new AnalyticsService();

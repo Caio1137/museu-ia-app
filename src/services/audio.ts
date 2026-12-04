@@ -1,14 +1,12 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { EFEITOS, MUSICAS } from './audioGerado';
 
-/* Trilha e efeitos gerados por scripts/gerar-audio.mjs (síntese própria, sem direitos de terceiros). */
-
 export type Efeito = keyof typeof EFEITOS;
 export type Musica = keyof typeof MUSICAS;
 
-/** Lugar do jogo. Cada lugar tem uma lista de músicas que se revezam, emendadas com fade. */
 export type Ambiente = 'titulo' | 'historia' | 'mapa' | 'era1' | 'era2' | 'era3' | 'era4' | 'era5' | 'duelo' | 'nucleo' | 'final';
 
+// músicas que tocam em cada lugar do jogo (revezam com fade)
 const LISTAS: Readonly<Record<Ambiente, readonly Musica[]>> = {
   titulo: ['noturno'],
   historia: ['lanterna', 'noturno'],
@@ -24,13 +22,7 @@ const LISTAS: Readonly<Record<Ambiente, readonly Musica[]>> = {
 };
 
 const VOLUME_MUSICA = 0.42;
-/** Quanto a música abaixa enquanto um personagem fala. */
 const ABAFAMENTO = 0.38;
-/**
- * Volume de cada efeito, calibrado pelo nível medido de cada arquivo: no pico curto, os efeitos
- * ficam poucos dB acima da música (transições um pouco mais altas, botões mais baixos)
- * e nenhum estoura por cima dos outros.
- */
 const VOLUME_EFEITO: Readonly<Record<Efeito, number>> = {
   portal: 0.37,
   duelo: 0.32,
@@ -60,11 +52,6 @@ const VOLUME_EFEITO: Readonly<Record<Efeito, number>> = {
 
 type Intervalo = ReturnType<typeof setInterval>;
 
-/**
- * Toca música e efeitos. As músicas mudam conforme o lugar e se revezam sozinhas:
- * perto do fim de uma faixa, a próxima entra enquanto a atual some (crossfade).
- * No navegador o som só pode começar depois de uma interação; por isso a tela de título chama `liberar()`.
- */
 class ServicoAudio {
   private readonly efeitos = new Map<Efeito, AudioPlayer>();
   private readonly fades = new Map<AudioPlayer, Intervalo>();
@@ -112,7 +99,6 @@ class ServicoAudio {
     }
   }
 
-  /** Muda o lugar do jogo. A primeira música da lista entra com fade; `inicio` escolhe outra. */
   ambiente(ambiente: Ambiente | null, inicio = 0): void {
     if (ambiente === this.ambienteAtual) return;
     this.ambienteAtual = ambiente;
@@ -120,7 +106,6 @@ class ServicoAudio {
     this.tocarAtual(1.6);
   }
 
-  /** Abaixa a música enquanto alguém fala, e devolve o volume depois. */
   abafar(sim: boolean): void {
     if (sim === this.abafada) return;
     this.abafada = sim;
@@ -166,7 +151,6 @@ class ServicoAudio {
     }
   }
 
-  /** Passa para a próxima música da lista do lugar atual (ou repete, se houver só uma). */
   private avancar(): void {
     if (!this.ambienteAtual) return;
     const lista = LISTAS[this.ambienteAtual];

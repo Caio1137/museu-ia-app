@@ -27,15 +27,12 @@ import { erasConcluidas } from '../viewmodels/progressoReducer';
 import { useProgresso } from '../viewmodels/ProgressoContext';
 import { useEraViewModel } from '../viewmodels/useEraViewModel';
 
-/** Onde cada personagem pisa no cenário (coordenadas do desenho; x é a borda esquerda). */
 const GUARDIAO_X: Readonly<Record<number, number>> = { 1: 300, 2: 10, 3: 10, 4: 10, 5: 10 };
-/** Onde a IAra flutua durante as conversas, entre o guardião e o Nico, longe dos objetos. */
 const IARA_X: Readonly<Record<number, number>> = { 1: 620, 2: 640, 3: 560, 4: 560, 5: 720 };
 const ALTURA_GUARDIAO = 330;
 const ALTURA_NICO = 318;
 const CHAO = 892;
 
-/** Personagem de pé no cenário, com sombra no chão. `altura` em unidades do desenho. */
 function NoCenario({ camera, x, altura, proporcao, base = CHAO, children }: { camera: Camera; x: number; altura: number; proporcao: number; base?: number; children: ReactNode }) {
   const pos = naTela(camera, x, base - altura);
   return (
@@ -96,7 +93,7 @@ export function EraScreen({ navigation, route }: PropsTela<'Era'>) {
     transicao.executar('suave', () => navigation.popTo('Mapa'));
   }
 
-  // ---- enquadramento: a sala preenche a tela; o foco cabe entre o HUD e o painel de baixo
+  // enquadramento da sala entre o HUD e o painel de baixo
   const largo = width >= 720 && width > height;
   const alturaHud = 58 + insets.top;
   const reservaBase = (largo ? 150 : 184) + insets.bottom;
@@ -113,7 +110,7 @@ export function EraScreen({ navigation, route }: PropsTela<'Era'>) {
   const guardiaoX = GUARDIAO_X[periodo];
   const nicoX = 1192 - ALTURA_NICO * proporcao('nico');
 
-  // No celular em pé, a sala vira um panorama: a câmera começa no centro e acompanha quem está falando.
+  // celular em pé: a câmera segue quem está falando
   useEffect(() => {
     if (!panorama) return;
     const alvo = falante === roteiro.guardiao ? guardiaoX + 125 : falante === 'nico' ? nicoX + 120 : falante === 'iara' ? IARA_X[periodo] + 96 : 600;

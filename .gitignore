@@ -43,5 +43,3 @@ yarn-error.*
 # variáveis locais (o .env.example fica versionado)
 .env
 
-# configurações locais do assistente de código
-.claude/

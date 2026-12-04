@@ -1,19 +1,9 @@
-/** Tipos de domínio compartilhados pelo app. O conteúdo do museu (eras.json) segue estes formatos. */
-
 export type Periodo = 1 | 2 | 3 | 4 | 5;
 
 export const PERIODOS: readonly Periodo[] = [1, 2, 3, 4, 5];
 
 export type Eixo = 'IA' | 'HARDWARE' | 'SOFTWARE' | 'SEGURANCA';
 
-export const NOME_DO_EIXO: Readonly<Record<Eixo, string>> = {
-  IA: 'Inteligência Artificial',
-  HARDWARE: 'Hardware',
-  SOFTWARE: 'Software',
-  SEGURANCA: 'Segurança',
-};
-
-/** Mesmos valores do enum TipoEvento da API. */
 export type TipoEvento =
   | 'SESSAO_INICIADA'
   | 'TELA_VISITADA'
@@ -30,7 +20,6 @@ export interface Fonte {
   readonly url?: string;
 }
 
-/** Ficha do museu: um acontecimento, tecnologia ou personagem, sempre com fonte. */
 export interface Ficha {
   readonly id: string;
   readonly ano: string;
@@ -45,7 +34,6 @@ export interface PerguntaQuiz {
   readonly id: string;
   readonly enunciado: string;
   readonly alternativas: readonly string[];
-  /** Índice (a partir de 0) da alternativa correta. */
   readonly correta: number;
   readonly dica: string;
   readonly explicacao: string;
@@ -93,7 +81,6 @@ export interface ConteudoMuseu {
   readonly final: DefinicaoOrdenacao;
 }
 
-/** Resultado da avaliação de uma resposta, devolvido por qualquer desafio. */
 export interface Resultado {
   readonly acertou: boolean;
   readonly pontos: number;

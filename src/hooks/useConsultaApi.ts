@@ -13,11 +13,7 @@ interface Resposta<T> {
   readonly erro: string | null;
 }
 
-/**
- * Busca dados da API com estados de carregamento e erro.
- * `chave` identifica a consulta: quando muda, busca de novo; quando é null, não busca.
- * Enquanto recarrega, mantém os dados anteriores na tela.
- */
+// busca na API com estados de carregando e erro
 export function useConsultaApi<T>(chave: string | null, buscar: () => Promise<T>): EstadoConsulta<T> {
   const [tentativa, setTentativa] = useState(0);
   const [resposta, setResposta] = useState<Resposta<T> | null>(null);

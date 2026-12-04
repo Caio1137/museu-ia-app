@@ -7,7 +7,6 @@ export interface PontoMapa {
   readonly y: number;
 }
 
-/** Posições das paradas no mapa (5 eras + Núcleo), em dois arranjos: deitado e em pé. */
 export const LAYOUT_MAPA = {
   deitado: {
     largura: 1200,
@@ -35,7 +34,6 @@ export const LAYOUT_MAPA = {
   },
 } as const;
 
-/** Curva suave passando por todos os pontos (Catmull-Rom convertida em Bézier). */
 function curva(pontos: readonly PontoMapa[]): string {
   let d = `M${pontos[0].x} ${pontos[0].y}`;
   for (let i = 0; i < pontos.length - 1; i++) {
@@ -50,10 +48,6 @@ function curva(pontos: readonly PontoMapa[]): string {
   return d;
 }
 
-/**
- * Planta do museu desenhada como um mapa antigo à luz de lanterna: grade de projeto,
- * salas, rosa dos ventos e o caminho que liga os portais. `concluidas` acende o trecho já percorrido.
- */
 function MapaMuseuDesenho({ empe, concluidas }: { empe: boolean; concluidas: number }) {
   const layout = empe ? LAYOUT_MAPA.empe : LAYOUT_MAPA.deitado;
   const { largura, altura, pontos } = layout;
@@ -103,5 +97,4 @@ function MapaMuseuDesenho({ empe, concluidas }: { empe: boolean; concluidas: num
   );
 }
 
-/** Memorizado: o mapa só é redesenhado quando muda a orientação ou o número de eras concluídas. */
 export const MapaMuseu = memo(MapaMuseuDesenho);

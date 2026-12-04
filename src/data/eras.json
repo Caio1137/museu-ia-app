@@ -19,8 +19,7 @@
           ],
           "fonte": {
             "titulo": "MENABREA, L. F.; LOVELACE, A. A. Sketch of the Analytical Engine invented by Charles Babbage. Scientific Memoirs, v. 3, 1843."
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e1-boole",
@@ -33,8 +32,7 @@
           ],
           "fonte": {
             "titulo": "BOOLE, G. An Investigation of the Laws of Thought. Londres: Walton and Maberly, 1854."
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e1-turing36",
@@ -48,8 +46,7 @@
           "fonte": {
             "titulo": "TURING, A. M. On computable numbers, with an application to the Entscheidungsproblem. Proceedings of the London Mathematical Society, s2-42, p. 230-265, 1937.",
             "url": "https://doi.org/10.1112/plms/s2-42.1.230"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e1-mcculloch",
@@ -63,8 +60,7 @@
           "fonte": {
             "titulo": "McCULLOCH, W. S.; PITTS, W. A logical calculus of the ideas immanent in nervous activity. Bulletin of Mathematical Biophysics, v. 5, p. 115-133, 1943.",
             "url": "https://doi.org/10.1007/BF02478259"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e1-brasil-cartoes",
@@ -78,8 +74,7 @@
           "fonte": {
             "titulo": "FIORAVANTI, C. Radiografia do campo. Pesquisa FAPESP, São Paulo, n. 289, mar. 2020.",
             "url": "https://revistapesquisa.fapesp.br/radiografia-do-campo/"
-          },
-          "revisado": false
+          }
         }
       ],
       "desafio": {
@@ -150,8 +145,7 @@
           "fonte": {
             "titulo": "TURING, A. M. Computing machinery and intelligence. Mind, v. 59, n. 236, p. 433-460, 1950.",
             "url": "https://doi.org/10.1093/mind/LIX.236.433"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e2-dartmouth",
@@ -165,8 +159,7 @@
           "fonte": {
             "titulo": "McCARTHY, J. et al. A proposal for the Dartmouth Summer Research Project on Artificial Intelligence, 1955.",
             "url": "http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e2-perceptron",
@@ -180,8 +173,7 @@
           "fonte": {
             "titulo": "ROSENBLATT, F. The perceptron: a probabilistic model for information storage and organization in the brain. Psychological Review, v. 65, n. 6, p. 386-408, 1958.",
             "url": "https://doi.org/10.1037/h0042519"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e2-eliza",
@@ -196,8 +188,7 @@
           "fonte": {
             "titulo": "WEIZENBAUM, J. ELIZA: a computer program for the study of natural language communication between man and machine. Communications of the ACM, v. 9, n. 1, p. 36-45, 1966.",
             "url": "https://doi.org/10.1145/365153.365168"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e2-brasil-zezinho",
@@ -211,8 +202,7 @@
           "fonte": {
             "titulo": "UNIVERSIDADE DE SÃO PAULO. Sessenta anos de Tecnologia da Informação na USP. São Paulo: USP, 2025; FANG, I. et al. História do Centro de Cálculo Numérico (CCN) e suas contribuições. São Paulo: IME-USP.",
             "url": "https://admin.eesc.usp.br/informatica/wp-content/uploads/2026/02/Revista_60_Anos_TI_USP.pdf"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e2-brasil-newton",
@@ -225,8 +215,7 @@
           ],
           "fonte": {
             "titulo": "COSTA, N. C. A. da. Sistemas formais inconsistentes. Tese (Cátedra) - Universidade Federal do Paraná, Curitiba, 1963."
-          },
-          "revisado": false
+          }
         }
       ],
       "desafio": {
@@ -296,8 +285,7 @@
           ],
           "fonte": {
             "titulo": "BUCHANAN, B. G.; SHORTLIFFE, E. H. Rule-Based Expert Systems: the MYCIN experiments of the Stanford Heuristic Programming Project. Reading: Addison-Wesley, 1984."
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e3-invernos",
@@ -310,8 +298,7 @@
           ],
           "fonte": {
             "titulo": "LIGHTHILL, J. Artificial Intelligence: a general survey. Londres: Science Research Council, 1973."
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e3-prolog",
@@ -325,8 +312,7 @@
           ],
           "fonte": {
             "titulo": "COLMERAUER, A.; ROUSSEL, P. The birth of Prolog. In: History of Programming Languages II. Nova York: ACM, 1996."
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e3-backprop",
@@ -340,8 +326,7 @@
           "fonte": {
             "titulo": "RUMELHART, D. E.; HINTON, G. E.; WILLIAMS, R. J. Learning representations by back-propagating errors. Nature, v. 323, p. 533-536, 1986.",
             "url": "https://doi.org/10.1038/323533a0"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e3-brasil-patinho",
@@ -355,8 +340,7 @@
           "fonte": {
             "titulo": "ZAPAROLLI, D. O legado do Patinho Feio. Pesquisa FAPESP, São Paulo, n. 322, dez. 2022.",
             "url": "https://revistapesquisa.fapesp.br/o-legado-do-patinho-feio/"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e3-brasil-lei",
@@ -371,8 +355,7 @@
           "fonte": {
             "titulo": "BRASIL. Lei nº 7.232, de 29 de outubro de 1984. Dispõe sobre a Política Nacional de Informática.",
             "url": "https://www.planalto.gov.br/ccivil_03/leis/l7232.htm"
-          },
-          "revisado": false
+          }
         }
       ],
       "desafio": {
@@ -444,8 +427,7 @@
           "fonte": {
             "titulo": "CAMPBELL, M.; HOANE, A. J.; HSU, F. Deep Blue. Artificial Intelligence, v. 134, n. 1-2, p. 57-83, 2002.",
             "url": "https://doi.org/10.1016/S0004-3702(01)00129-1"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e4-dados",
@@ -460,8 +442,7 @@
           "fonte": {
             "titulo": "CORTES, C.; VAPNIK, V. Support-vector networks. Machine Learning, v. 20, p. 273-297, 1995.",
             "url": "https://doi.org/10.1007/BF00994018"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e4-captcha",
@@ -475,8 +456,7 @@
           ],
           "fonte": {
             "titulo": "VON AHN, L. et al. CAPTCHA: using hard AI problems for security. In: EUROCRYPT 2003. Berlim: Springer, 2003."
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e4-stanley",
@@ -489,8 +469,7 @@
           ],
           "fonte": {
             "titulo": "DENG, J. et al. ImageNet: a large-scale hierarchical image database. In: IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2009."
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e4-brasil-nilc",
@@ -505,8 +484,7 @@
           "fonte": {
             "titulo": "NILC. Interinstitutional Center for Computational Linguistics. São Carlos: ICMC-USP.",
             "url": "https://sites.google.com/view/nilc-usp/"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e4-brasil-urna",
@@ -521,8 +499,7 @@
           "fonte": {
             "titulo": "TRIBUNAL SUPERIOR ELEITORAL. Urna eletrônica 25 anos: lançado em 1996, equipamento é o protagonista da maior eleição informatizada do mundo. Brasília: TSE, 2021.",
             "url": "https://www.tse.jus.br/comunicacao/noticias/2021/Maio/urna-eletronica-25-anos-lancado-em-1996-equipamento-e-o-protagonista-da-maior-eleicao-informatizada-do-mundo"
-          },
-          "revisado": false
+          }
         }
       ],
       "desafio": {
@@ -593,8 +570,7 @@
           ],
           "fonte": {
             "titulo": "KRIZHEVSKY, A.; SUTSKEVER, I.; HINTON, G. E. ImageNet classification with deep convolutional neural networks. In: Advances in Neural Information Processing Systems 25 (NIPS), 2012."
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e5-alphago",
@@ -608,8 +584,7 @@
           "fonte": {
             "titulo": "SILVER, D. et al. Mastering the game of Go with deep neural networks and tree search. Nature, v. 529, p. 484-489, 2016.",
             "url": "https://doi.org/10.1038/nature16961"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e5-transformer",
@@ -624,8 +599,7 @@
           "fonte": {
             "titulo": "VASWANI, A. et al. Attention is all you need. In: Advances in Neural Information Processing Systems 30 (NIPS), 2017.",
             "url": "https://arxiv.org/abs/1706.03762"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e5-ciencia",
@@ -639,8 +613,7 @@
           "fonte": {
             "titulo": "THE NOBEL PRIZE. The Nobel Prize in Chemistry 2024. Nobel Prize Outreach, 2024.",
             "url": "https://www.nobelprize.org/prizes/chemistry/2024/summary/"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e5-brasil-lgpd",
@@ -655,8 +628,7 @@
           "fonte": {
             "titulo": "BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD).",
             "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
-          },
-          "revisado": false
+          }
         },
         {
           "id": "e5-brasil-estrategia",
@@ -670,8 +642,7 @@
           "fonte": {
             "titulo": "SENADO FEDERAL. Projeto de Lei nº 2338, de 2023. Dispõe sobre o uso da Inteligência Artificial. Brasília: Senado Federal, 2023.",
             "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233"
-          },
-          "revisado": false
+          }
         }
       ],
       "desafio": {

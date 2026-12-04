@@ -3,20 +3,11 @@ import { memo, type ReactElement } from 'react';
 import type { Periodo } from '../../models/tipos';
 import { aleatorioComSemente, pontosEspalhados } from './formas';
 
-/**
- * Cenários das cinco eras. O centro da sala ocupa o palco de 1200 x 900 (onde ficam os objetos
- * com memórias); paredes, teto e chão continuam para os lados, para cima e para baixo, então a
- * sala preenche qualquer tela, de celular em pé a monitor largo. As peças que se mexem
- * (engrenagens, pêndulo, rolos de fita, luzes) ficam em VidaEras.tsx, nas posições de ANCORAS.
- */
-
-/** Limites do desenho estendido. */
 const X0 = -1900;
 const X1 = 3100;
 const Y0 = -1100;
 const Y1 = 2000;
 
-/** Posição de cada ficha no cenário (coordenadas do palco 1200 x 900). */
 export const PONTOS_DE_MEMORIA: Readonly<Record<string, { x: number; y: number }>> = {
   'e1-lovelace': { x: 600, y: 215 },
   'e1-boole': { x: 990, y: 300 },
@@ -49,10 +40,8 @@ export const PONTOS_DE_MEMORIA: Readonly<Record<string, { x: number; y: number }
   'e5-brasil-estrategia': { x: 700, y: 200 },
 };
 
-/** Nós do diagrama de rede da era 4 (também usados para animar os pulsos). */
 export const NOS_REDE = pontosEspalhados(16, 41, { x: 360, y: 60, largura: 480, altura: 150 });
 
-/** Onde ficam as peças animadas de cada cenário (lidas por VidaEras.tsx). */
 export const ANCORAS = {
   era1: {
     engrenagens: [
@@ -112,9 +101,8 @@ export const ANCORAS = {
   },
 } as const;
 
-// ---------------------------------------------------------------- peças comuns
+// peças comuns
 
-/** Parede infinita com degradê vertical entre y0 e y1. */
 function Fundo({ id, de, ate, y0 = 0, y1 = 640 }: { id: string; de: string; ate: string; y0?: number; y1?: number }) {
   return (
     <G>
@@ -129,7 +117,6 @@ function Fundo({ id, de, ate, y0 = 0, y1 = 640 }: { id: string; de: string; ate:
   );
 }
 
-/** Chão em perspectiva que continua até as bordas da tela. */
 function Piso({ id, de, ate, linhas, opacidade = 0.35 }: { id: string; de: string; ate: string; linhas: string; opacidade?: number }) {
   const fuga = { x: 600, y: 539 };
   const xEm = (x0: number, y: number) => fuga.x + ((x0 - fuga.x) * (y - fuga.y)) / (900 - fuga.y);
@@ -153,7 +140,6 @@ function Piso({ id, de, ate, linhas, opacidade = 0.35 }: { id: string; de: strin
   );
 }
 
-/** Luz que cai de uma luminária (cone), usada no laboratório e no teto dos anos 70. */
 function Cone({ x, topo, base, largura, id }: { x: number; topo: number; base: number; largura: number; id: string }) {
   return <Polygon points={`${x - 30},${topo} ${x + 30},${topo} ${x + largura},${base} ${x - largura},${base}`} fill={`url(#${id})`} />;
 }
@@ -185,9 +171,8 @@ function Estante({ x, y, largura, altura, prateleiras, semente, cores: paleta }:
   );
 }
 
-// ---------------------------------------------------------------- Era 1
+// Era 1
 
-/** Era 1: gabinete vitoriano com a Máquina Analítica, relógio de pêndulo, lareira e noite de chuva. */
 export function CenaEra1() {
   const coresLivros = ['#6B2D2D', '#2D4A6B', '#6B5A2D', '#2D6B4A', '#4A2D6B', '#7A4A20', '#3B3B3B'];
   return (
@@ -360,7 +345,7 @@ export function CenaEra1() {
   );
 }
 
-// ---------------------------------------------------------------- Era 2
+// Era 2
 
 function Computador50({ x, i, rnd }: { x: number; i: number; rnd: () => number }) {
   const luzes = ['#7CFF9B', '#FFB547', '#FF5A4F', '#7CFF9B'];
@@ -389,7 +374,6 @@ function Computador50({ x, i, rnd }: { x: number; i: number; rnd: () => number }
   );
 }
 
-/** Era 2: laboratório dos anos 1950 com computadores de fita, quadro-negro, console e café. */
 export function CenaEra2() {
   const rnd = aleatorioComSemente(22);
   return (
@@ -504,9 +488,8 @@ export function CenaEra2() {
   );
 }
 
-// ---------------------------------------------------------------- Era 3
+// Era 3
 
-/** Era 3: sala de terminais dos anos 1970-80, painel do Patinho Feio, fitas magnéticas e neve lá fora. */
 export function CenaEra3() {
   const neve = pontosEspalhados(40, 8, { x: 80, y: 120, largura: 230, altura: 260 });
   return (
@@ -654,9 +637,8 @@ export function CenaEra3() {
   );
 }
 
-// ---------------------------------------------------------------- Era 4
+// Era 4
 
-/** Era 4: quarto dos anos 1990-2000 com computador, modem, xadrez, cama, TV de tubo e cidade em neon. */
 export function CenaEra4() {
   const predios = Array.from({ length: 9 }, (_, i) => ({ x: 900 + i * 26, h: 60 + ((i * 47) % 110) }));
   const predios2 = Array.from({ length: 11 }, (_, i) => ({ x: -1395 + i * 27, h: 70 + ((i * 61) % 130) }));
@@ -792,7 +774,7 @@ export function CenaEra4() {
   );
 }
 
-// ---------------------------------------------------------------- Era 5
+// Era 5
 
 function Rack({ x, y, largura, altura, semente }: { x: number; y: number; largura: number; altura: number; semente: number }) {
   const rnd = aleatorioComSemente(semente);
@@ -812,7 +794,6 @@ function Rack({ x, y, largura, altura, semente }: { x: number; y: number; largur
   );
 }
 
-/** Era 5: data center sob uma constelação de redes neurais, com GPU, hologramas e tabuleiro de Go. */
 export function CenaEra5() {
   const constelacao = pontosEspalhados(30, 57, { x: 60, y: 40, largura: 1080, altura: 260 });
   const ceuAmplo = pontosEspalhados(90, 58, { x: X0, y: -900, largura: X1 - X0, altura: 1000 });
@@ -913,7 +894,6 @@ export function CenaEra5() {
   );
 }
 
-/** Cenário de cada era. Memorizados: o desenho é grande e não muda, então só é montado uma vez por tela. */
 export const CENA_DA_ERA = {
   1: memo(CenaEra1),
   2: memo(CenaEra2),

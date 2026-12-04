@@ -7,7 +7,7 @@ import { moverItem, sementeDeTexto } from '../utils/listas';
 import { finalDesbloqueado, pontuacaoTotal } from './progressoReducer';
 import { useProgresso } from './ProgressoContext';
 
-/** ViewModel do desafio final: ordenar as cartas da linha do tempo. */
+// ViewModel do Núcleo: ordem dos fragmentos e conferência da resposta
 export function useLinhaDoTempoViewModel() {
   const { estado, concluirFinal } = useProgresso();
   const { config } = useConfiguracoes();
@@ -19,7 +19,6 @@ export function useLinhaDoTempoViewModel() {
     desafio.cartasEmbaralhadas(sementeDeTexto(estado.sessaoId ?? 'museu-ia')),
   );
   const [resultado, setResultado] = useState<Resultado | null>(null);
-  /** Momento em que o desafio começou, para medir a duração (registrado num efeito, fora da renderização). */
   const inicio = useRef(0);
 
   useEffect(() => {

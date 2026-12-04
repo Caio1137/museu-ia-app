@@ -3,7 +3,6 @@ import { aleatorioComSemente, contornoIrregular } from './formas';
 
 const CONTORNO = contornoIrregular(130, 132, 96, 26, 46, 77);
 
-/** Pedaços de estática dentro do corpo do Ruído, calculados uma vez. */
 const ESTATICA = (() => {
   const rnd = aleatorioComSemente(4242);
   const tons = ['#3B3B46', '#6E6E7A', '#9C9CA8', '#24232C', '#C9C9D2'];
@@ -26,10 +25,6 @@ const OLHOS = [
   { x: 160, y: 58, rx: 6, ry: 4 },
 ];
 
-/**
- * O Ruído: criatura de dados corrompidos, feita de estática, com muitos olhos vermelhos.
- * `ferido` pisca o corpo em branco quando leva um golpe. viewBox 0 0 260 260.
- */
 export function DesenhoRuido({ uid, ferido = false }: { uid: string; ferido?: boolean }) {
   return (
     <G>

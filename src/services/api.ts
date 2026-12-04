@@ -1,7 +1,7 @@
 import { API_URL } from '../config/ambiente';
 import type { Eixo, Periodo, TipoEvento } from '../models/tipos';
 
-/** Erro de chamada à API. status null significa que não houve resposta (sem conexão ou API desligada). */
+// chamadas para a API Spring Boot (museu-ia-api)
 export class ErroApi extends Error {
   constructor(
     readonly status: number | null,
@@ -17,7 +17,6 @@ export class ErroApi extends Error {
   }
 }
 
-/** Formato do evento enviado para POST /api/interacoes e /api/interacoes/lote. */
 export interface EventoApi {
   readonly sessaoId: string;
   readonly tipoEvento: TipoEvento;
@@ -110,7 +109,6 @@ async function lerCorpo(resposta: Response): Promise<unknown> {
   }
 }
 
-/** Endpoints da API usados pelo app. */
 export const api = {
   abrirSessao: (dados: { id: string; plataforma: string; versaoApp: string }) =>
     requisitar<SessaoApi>('/api/sessoes', { metodo: 'POST', corpo: dados }),

@@ -1,10 +1,7 @@
 import * as Crypto from 'expo-crypto';
 import { CHAVES, gravarJson, lerJson, remover } from './armazenamento';
 
-/**
- * Sessão anônima do visitante (LGPD): só um identificador aleatório guardado no aparelho.
- * O id é gerado aqui, e não no servidor, para que o jogo funcione mesmo sem conexão.
- */
+// sessão anônima: só um UUID guardado no aparelho, sem dado pessoal (LGPD)
 export async function lerSessaoSalva(): Promise<string | null> {
   return lerJson<string>(CHAVES.sessao);
 }

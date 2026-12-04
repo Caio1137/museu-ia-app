@@ -1,13 +1,4 @@
-/**
- * Gera toda a trilha sonora e os efeitos do jogo por síntese (ver scripts/lib/sintese.mjs).
- * Nada é copiado de terceiros: as músicas são compostas aqui, nota por nota, e os timbres
- * nascem de fórmulas. O grupo tem todos os direitos sobre o resultado.
- *
- *   node scripts/gerar-audio.mjs
- *
- * Saída: assets/audio/musica/*.mp3, assets/audio/efeitos/*.wav e o manifesto
- * src/services/audioGerado.ts (com a duração de cada música, usada nas transições).
- */
+// Gera as músicas e os efeitos sonoros do jogo: node scripts/gerar-audio.mjs
 import { rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -51,7 +42,7 @@ const PASTA_MUSICA = join(RAIZ, 'assets', 'audio', 'musica');
 const PASTA_EFEITOS = join(RAIZ, 'assets', 'audio', 'efeitos');
 const TAXA = 32000;
 
-// ---------------------------------------------------------------- instrumentos simples
+// instrumentos simples
 
 function tomSuave(f, { dur = 2, a = 0.4, d = 0.3, s = 0.85, r = 0.8, forma = 'seno', vibrato = 0 } = {}) {
   const b = new Float32Array(Math.ceil((dur + r) * TAXA));
@@ -73,7 +64,6 @@ function baixoSeno(f, dur, decaimento = 2.5) {
   return b;
 }
 
-/** Duração de cada nota de uma linha em colcheias: segura enquanto vierem pausas (null). */
 function linhaMelodica(compasso, passo) {
   const notas = [];
   compasso.forEach((n, i) => {
@@ -85,14 +75,10 @@ function linhaMelodica(compasso, passo) {
   return notas;
 }
 
-// ---------------------------------------------------------------- estrutura de uma música
+// estrutura de uma música
 
 const manifesto = [];
 
-/**
- * Prepara barramentos (seco, reverberação, eco), chama `compor` e grava o MP3.
- * `tocar(buf, t, { pan, vol, reverb, eco })` coloca um trecho na mixagem.
- */
 async function musica(nome, { bpm, compassos, batidas = 4, cauda = 4, sala = 0.86, molhado = 1, tempoEco, realimentacao = 0.42, semente = 1, rmsDb = -20 }, compor) {
   const b = 60 / bpm;
   const duracao = compassos * batidas * b + cauda;
@@ -137,9 +123,8 @@ const ACORDES = {
   F: { notas: ['F3', 'A3', 'C4'], baixo: 'F2' },
 };
 
-// ---------------------------------------------------------------- trilhas calmas
+// trilhas calmas
 
-/** Noturno (título e mapa): o tema original do museu, agora em três voltas com piano e eco. */
 async function noturno() {
   await musica('noturno', { bpm: 60, compassos: 12, cauda: 6, semente: 11, molhado: 1.1 }, (c) => {
     const acordes = [
@@ -180,7 +165,6 @@ async function noturno() {
   });
 }
 
-/** Lanterna (prólogo e mapa): suspense tranquilo em ré menor, piano de feltro e batimento distante. */
 async function lanterna() {
   await musica('lanterna', { bpm: 70, compassos: 16, cauda: 5, semente: 23, molhado: 1.15 }, (c) => {
     const { b } = c;
@@ -218,7 +202,6 @@ async function lanterna() {
   });
 }
 
-/** Era 1 (Engrenagens): valsa de caixinha de música com tique-taque de relógio. */
 async function era1() {
   const sequencia = ['Am', 'E', 'Am', 'Dm', 'G', 'C', 'F', 'E', 'Am', 'E', 'Am', 'Dm', 'G', 'C', 'Dm', 'E', 'F', 'G', 'C', 'Am', 'Dm', 'E', 'Am', 'Am'];
   const melodia = [
@@ -254,7 +237,6 @@ async function era1() {
   });
 }
 
-/** Era 2 (Válvulas): teremim misterioso sobre órgão de válvulas, chiado de fita e bipes. */
 async function era2() {
   const sequencia = ['Em', 'Cmaj7', 'Am7', 'B7'];
   const VOZES = {
@@ -301,7 +283,6 @@ async function era2() {
   });
 }
 
-/** Era 3 (Terminais): arpejo analógico gelado, coral distante e flocos de neve em sinos. */
 async function era3() {
   const VOZES = [
     { notas: ['F#3', 'A3', 'C#4'], baixo: 'F#2', arpejo: ['F#4', 'A4', 'C#5', 'F#5'] },
@@ -335,7 +316,6 @@ async function era3() {
   });
 }
 
-/** Era 4 (Conexão): lo-fi dos anos 90 com piano elétrico, batida suave, chiado de vinil e um modem distante. */
 async function era4() {
   const VOZES = [
     { notas: ['F3', 'A3', 'C4', 'E4'], baixo: 'D2' },
@@ -387,7 +367,6 @@ async function era4() {
   });
 }
 
-/** Era 5 (Neural): arpejos de vidro, colchão largo e um pulso grave como o coração da rede. */
 async function era5() {
   const VOZES = [
     { notas: ['Ab3', 'C4', 'Eb4', 'G4'], baixo: 'Ab2', arpejo: ['Ab4', 'C5', 'Eb5', 'G5', 'C6', 'Eb6'] },
@@ -426,7 +405,6 @@ async function era5() {
   });
 }
 
-/** Amanhecer (epílogo, certificado e créditos): o tema do museu em tom maior, com pássaros. */
 async function amanhecer() {
   const VOZES = [
     { notas: ['C3', 'E3', 'G3'], baixo: 'C2', arpejo: ['C4', 'G4', 'C5', 'E5', 'G5', 'E5', 'C5', 'G4'] },
@@ -470,9 +448,8 @@ async function amanhecer() {
   });
 }
 
-// ---------------------------------------------------------------- trilhas de luta
+// trilhas de luta
 
-/** Duelo I (Embate): 140 bpm, lá menor, solo heroico e bateria completa. */
 async function duelo1() {
   const VOZES = [
     { raiz: 'A2', notas: ['A3', 'C4', 'E4'], arpejo: ['A4', 'C5', 'E5', 'A5'] },
@@ -521,7 +498,6 @@ async function duelo1() {
   });
 }
 
-/** Duelo II (Contra-ataque): 150 bpm, ré menor, quebra de bateria, baixo distorcido e metais sintéticos. */
 async function duelo2() {
   const VOZES = [
     { raiz: 'D2', notas: ['D4', 'F4', 'A4'], arpejo: ['D5', 'F5', 'A5', 'D6'] },
@@ -560,7 +536,6 @@ async function duelo2() {
   });
 }
 
-/** Núcleo do Ruído: tenso, sem pressa demais, com coração batendo e relógio correndo. */
 async function nucleo() {
   const VOZES = [
     { notas: ['C3', 'Eb3', 'G3'], baixo: 'C2', arpejo: ['C4', 'Eb4', 'G4', 'C5'] },
@@ -595,11 +570,10 @@ async function nucleo() {
   });
 }
 
-// ---------------------------------------------------------------- efeitos
+// efeitos
 
 const efeitos = [];
 
-/** Registra um efeito: `gerar()` devolve [mono] ou [esquerda, direita]. */
 function efeito(nome, gerar, { reverb = 0, sala = 0.7, pico = 0.8 } = {}) {
   efeitos.push({ nome, gerar, reverb, sala, pico });
 }
@@ -718,7 +692,6 @@ efeito('glitch', () => {
   return [normalizar(esmigalhar(b, TAXA, { bits: 6, taxaAlvo: 11000 }), 0.5)];
 });
 
-/** Portal: sucção que sobe girando, estouro grave e um acorde brilhante que fica no ar. */
 efeito('portal', () => {
   const dur = 3;
   const l = vazio(dur);
@@ -779,7 +752,6 @@ efeito('transicao', () => {
   return [l, r];
 }, { reverb: 0.25 });
 
-/** Entrada do duelo: o Ruído rasga a tela (falhas, subida e impacto). */
 efeito('duelo', () => {
   const l = vazio(2.2);
   const r = vazio(2.2);
@@ -826,7 +798,6 @@ efeito('pagina', () => [normalizar(sopro(TAXA, { dur: 0.22, de: 1200, ate: 5000,
 
 efeito('digitar', () => [normalizar(pronto(tique(TAXA, { f: 3000, semente: 5 }), 0.03), 0.18)]);
 
-/** Bipes de fala: cada personagem "soa" diferente enquanto o texto aparece. */
 const BIPES = {
   narrador: () => sopro(TAXA, { dur: 0.03, de: 1800, ate: 2600, res: 0.3, semente: 3 }),
   nico: () => {
@@ -897,7 +868,7 @@ async function gerarEfeitos() {
   }
 }
 
-// ---------------------------------------------------------------- manifesto
+// manifesto
 
 function escreverManifesto() {
   const linhas = [

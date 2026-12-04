@@ -1,22 +1,4 @@
-/**
- * Grava as vozes dos personagens: uma fala em MP3 para cada linha da história, das dicas dos
- * guardiões e das provocações do Ruído, em português e em inglês.
- *
- * Como funciona:
- *  1. Voz neural Kokoro-82M (licença Apache 2.0), rodando no próprio computador, sem serviço online.
- *     O português passa pelo eSpeak-NG para virar fonemas; o inglês usa o fonetizador do kokoro-js.
- *  2. Cada personagem tem timbre, velocidade e tom próprios. Humanos (Nico, narrador) ficam naturais;
- *     robôs passam por efeitos (anel metálico, válvula, 8 bits, modem, eco de luz) feitos com
- *     scripts/lib/sintese.mjs. A voz da IAra começa cheia de falhas e fica limpa conforme as eras
- *     são restauradas.
- *  3. Gera src/data/vozesGeradas.ts, que liga cada fala ao arquivo de áudio.
- *
- * Só é preciso rodar de novo quando alguma fala mudar:
- *   npm install --no-save kokoro-js@1.2.1 @echogarden/espeak-ng-emscripten@0.3.5
- *   node scripts/gerar-vozes.mjs
- * (Na primeira vez o modelo, cerca de 330 MB, é baixado do Hugging Face.)
- * Se essas bibliotecas estiverem em outra pasta, aponte VOZES_MODULOS para ela.
- */
+// Gera as vozes das falas (modelo Kokoro-82M, roda local). Como usar: ver README.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -33,12 +15,11 @@ const ERAS = {
   en: JSON.parse(readFileSync(join(RAIZ, 'src', 'data', 'eras.en.json'), 'utf8')).eras,
 };
 
-// ---------------------------------------------------------------- bibliotecas de voz
+// bibliotecas de voz
 
 const base = process.env.VOZES_MODULOS ? pathToFileURL(join(process.env.VOZES_MODULOS, 'x.js')).href : import.meta.url;
 const exigir = createRequire(base);
 
-/** Pasta de um pacote instalado (sem depender do campo "exports" dele). */
 function pastaDoPacote(pacote, de = exigir) {
   for (const pasta of de.resolve.paths(pacote) ?? []) {
     if (existsSync(join(pasta, pacote, 'package.json'))) return join(pasta, pacote);
@@ -46,7 +27,6 @@ function pastaDoPacote(pacote, de = exigir) {
   throw new Error(`Pacote não encontrado: ${pacote}`);
 }
 
-/** Importa a versão ESM de um pacote resolvido a partir de `de`. */
 async function importarEsm(pacote, de = exigir) {
   const caminhoPkg = join(pastaDoPacote(pacote, de), 'package.json');
   const pkg = JSON.parse(readFileSync(caminhoPkg, 'utf8'));
@@ -74,7 +54,6 @@ const motorEspeak = await espeak.default();
 const fonetizador = new motorEspeak.eSpeakNGWorker();
 fonetizador.set_voice('pt-br', 'pt-br');
 
-/** Estilo de voz: um nome ou uma mistura { voz: peso }. Vetor de 510 x 256 valores. */
 function estilo(voz) {
   const ler = (nome) => {
     const b = readFileSync(join(pastaKokoro, 'voices', `${nome}.bin`));
@@ -91,7 +70,6 @@ function estilo(voz) {
   return mistura;
 }
 
-/** Fonemas do português no formato que o Kokoro aprendeu (eSpeak com ligaduras convertidas). */
 const LIGADURAS = { aɪ: 'I', aʊ: 'W', dz: 'ʣ', dʒ: 'ʤ', eɪ: 'A', oʊ: 'O', əʊ: 'Q', ts: 'ʦ', tʃ: 'ʧ', tɕ: 'ʨ', ɔɪ: 'Y', ss: 'S' };
 const PONTUACAO = /(\s*[;:,.!?¡¿—…"«»“”()]+\s*)+/g;
 function fonemasPt(texto) {
@@ -131,9 +109,8 @@ async function falarEn(texto, voz, velocidade) {
   return Float32Array.from(audio.audio);
 }
 
-// ---------------------------------------------------------------- texto falado
+// texto falado
 
-/** Ajustes de leitura: números por extenso, siglas e onomatopeias que o sintetizador leria mal. */
 const LEITURA = {
   pt: [
     [/IAra/g, 'Iara'],
@@ -197,13 +174,13 @@ const LEITURA = {
 function textoFalado(texto, idioma) {
   let t = texto;
   for (const [de, para] of LEITURA[idioma]) t = t.replace(de, para);
-  // Palavras inteiras em maiúsculas (gritos do Ruído, a IAra robótica) viram minúsculas para não serem soletradas.
+  // palavras em maiúsculas viram minúsculas, senão o modelo soletra
   t = t.replace(/(?<!\p{L})\p{Lu}{2,}(?!\p{L})/gu, (p) => p.toLowerCase());
   t = t.replace(/(^|[.!?…]\s+)(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase());
   return t.replace(/\.\.\./g, '…');
 }
 
-// ---------------------------------------------------------------- efeitos de voz
+// efeitos de voz
 
 function misturar(a, b, quanto) {
   const n = Math.max(a.length, b.length);
@@ -212,7 +189,6 @@ function misturar(a, b, quanto) {
   return s;
 }
 
-/** Reamostra: fator > 1 deixa mais agudo e curto; < 1, mais grave e longo. */
 function reamostrar(buf, fator, comprimento = Math.floor(buf.length / fator)) {
   const passo = buf.length / comprimento;
   const fonte = passo > 1 ? biquad(Float32Array.from(buf), TAXA, 'lp', Math.min(11000, 10500 / passo)) : buf;
@@ -226,12 +202,10 @@ function reamostrar(buf, fator, comprimento = Math.floor(buf.length / fator)) {
   return out;
 }
 
-/** Modulação em anel: o brilho metálico clássico de robô. */
 function anel(buf, f, quanto) {
   return buf.map((v, i) => v * (1 - quanto + quanto * Math.sin((2 * Math.PI * f * i) / TAXA)));
 }
 
-/** Filtro pente: ressonância de tubo de metal. */
 function pente(buf, ms, realimentacao, quanto) {
   const d = Math.round((ms / 1000) * TAXA);
   const y = new Float32Array(buf.length);
@@ -244,7 +218,6 @@ function pente(buf, ms, realimentacao, quanto) {
   return misturar(buf, y.map((v) => v * g), quanto);
 }
 
-/** Faixa estreita (rádio, telefone) com saturação de válvula. */
 function radio(buf, baixa, alta, drive, quanto = 1) {
   const x = Float32Array.from(buf);
   biquad(x, TAXA, 'hp', baixa, { q: 0.8 });
@@ -253,7 +226,6 @@ function radio(buf, baixa, alta, drive, quanto = 1) {
   return misturar(buf, x.map((v) => saturar(v * 1.6, drive) * 0.7), quanto);
 }
 
-/** Vibrato por linha de atraso modulada (oscilação de válvula). */
 function vibrato(buf, hz, ms) {
   const out = new Float32Array(buf.length);
   const prof = (ms / 1000) * TAXA;
@@ -278,7 +250,6 @@ function eco(buf, sala, quanto) {
   return x.map((v, i) => v + (rv.l[i] + rv.r[i]) * 1.5 * quanto);
 }
 
-/** Falhas digitais: gagueiras, cortes e trechos em 8 bits. `intensidade` de 0 a 1. */
 function falhas(buf, intensidade, rnd) {
   const janela = Math.round(0.055 * TAXA);
   const partes = [];
@@ -307,7 +278,6 @@ function falhas(buf, intensidade, rnd) {
   return out;
 }
 
-/** Corta o silêncio do começo e do fim, mantendo uma pequena folga. */
 function aparar(buf) {
   const limiar = 0.01;
   let ini = buf.findIndex((v) => Math.abs(v) > limiar);
@@ -319,7 +289,6 @@ function aparar(buf) {
   return buf.slice(ini, fim);
 }
 
-/** Volume médio de fala (-18 dBFS) sem passar de 0,95 de pico. */
 function nivelar(buf, rmsDb = -18) {
   const rms = Math.sqrt(buf.reduce((s, v) => s + v * v, 0) / buf.length) || 1e-9;
   let pico = 0;
@@ -330,12 +299,8 @@ function nivelar(buf, rmsDb = -18) {
   return buf.map((v, i) => v * g * Math.min(1, i / fade, (n - i) / fade));
 }
 
-// ---------------------------------------------------------------- personagens
+// personagens
 
-/**
- * `voz`: estilo por idioma. `velocidade`: ritmo final da fala. `camadas`: cópias da mesma fala
- * em tons diferentes (a primeira define a duração). `efeitos`: cadeia de tratamento.
- */
 const PERSONAGENS = {
   narrador: {
     voz: { pt: 'pm_santa', en: 'bm_george' },
@@ -433,7 +398,7 @@ const PERSONAGENS = {
   },
 };
 
-// ---------------------------------------------------------------- falas do jogo
+// falas do jogo
 
 function coletarFalas(idioma) {
   const h = HISTORIAS[idioma];

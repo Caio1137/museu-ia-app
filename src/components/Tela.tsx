@@ -12,7 +12,6 @@ import { Texto } from './Texto';
 
 const ESTRELAS = pontosEspalhados(70, 99, { x: 0, y: 0, largura: 100, altura: 100 });
 
-/** Céu noturno com estrelas e poeira dourada: o fundo das telas de menu. */
 export function FundoNoturno({ cor = cores.lataoClaro }: { cor?: string }) {
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
@@ -39,11 +38,9 @@ interface Props {
   readonly titulo: string;
   readonly aoVoltar: () => void;
   readonly rotuloVoltar: string;
-  /** Barra fixa no rodapé para a ação principal. */
   readonly rodape?: ReactNode;
 }
 
-/** Estrutura das telas de menu (arquivo, créditos, painel): fundo noturno, voltar, título e rolagem. */
 export function Tela({ children, titulo, aoVoltar, rotuloVoltar, rodape }: Props) {
   const { margem } = useLayout();
   const insets = useSafeAreaInsets();

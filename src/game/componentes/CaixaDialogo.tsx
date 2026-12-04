@@ -8,7 +8,6 @@ import { cores, espaco, fontes, raio } from '../../theme/tema';
 import { PERSONAGENS, Personagem } from '../arte/Personagem';
 import { Movimento } from './Movimento';
 
-/** Retrato do personagem numa moldura redonda com a cor dele. Vivo: pisca e mexe ao falar. */
 export function Retrato({ falante, tamanho = 84, estagioIAra = 0, falando = false }: { falante: Exclude<FalanteId, 'narrador'>; tamanho?: number; estagioIAra?: number; falando?: boolean }) {
   const cor = PERSONAGENS[falante].cor;
   return (
@@ -19,7 +18,6 @@ export function Retrato({ falante, tamanho = 84, estagioIAra = 0, falando = fals
   );
 }
 
-/** Texto que aparece letra por letra. Mostra tudo de uma vez quando `completo` é verdadeiro. */
 function TextoDigitado({
   texto,
   msPorLetra,
@@ -80,19 +78,11 @@ function SetaContinuar({ visivel, cor }: { visivel: boolean; cor: string }) {
 interface Props {
   readonly linhas: readonly Linha[];
   readonly aoTerminar: () => void;
-  /** Estágio da IAra para o retrato dela. */
   readonly estagioIAra?: number;
-  /** Mostra o botão para pular a conversa inteira. */
   readonly aoPular?: () => void;
-  /** Avisa quem está falando agora (para a cena animar o personagem certo). */
   readonly aoMudarFalante?: (falante: FalanteId | null) => void;
 }
 
-/**
- * Caixa de diálogo das cenas: retrato, nome, texto letra por letra e seta de continuar.
- * Toque, Espaço ou Enter: completa a fala; de novo, passa para a próxima.
- * Com a narração ligada, cada fala é lida em voz alta; com as legendas desligadas, o texto some.
- */
 export function CaixaDialogo({ linhas, aoTerminar, estagioIAra = 0, aoPular, aoMudarFalante }: Props) {
   const { config, historia, textos } = useConfiguracoes();
   const [indice, setIndice] = useState(0);

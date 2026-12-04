@@ -10,20 +10,14 @@ interface Props {
   readonly onPress: () => void;
   readonly variante?: Variante;
   readonly desabilitado?: boolean;
-  /** Explica a ação para leitores de tela. */
   readonly dica?: string;
   readonly larguraTotal?: boolean;
-  /** Efeito sonoro ao tocar; null para silêncio. */
   readonly som?: Efeito | null;
   readonly compacto?: boolean;
 }
 
 type Estado = PressableStateCallbackType & { hovered?: boolean };
 
-/**
- * Botão do jogo: placa escura com moldura de latão e losangos nas pontas.
- * Brilha ao passar o mouse, afunda ao tocar e toca um som.
- */
 export function BotaoJogo({ titulo, onPress, variante = 'principal', desabilitado = false, dica, larguraTotal, som = 'clique', compacto }: Props) {
   const { escala } = useConfiguracoes();
   return (

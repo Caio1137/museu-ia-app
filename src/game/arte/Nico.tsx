@@ -1,7 +1,6 @@
 import { Circle, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { NANQUIM } from './formas';
 
-/** Membro com contorno: um traço grosso de nanquim por baixo e a cor por cima. */
 function Membro({ d, cor, largura = 12 }: { d: string; cor: string; largura?: number }) {
   return (
     <G>
@@ -11,10 +10,6 @@ function Membro({ d, cor, largura = 12 }: { d: string; cor: string; largura?: nu
   );
 }
 
-/**
- * Nico, o estagiário do turno da noite: capa de chuva amarela, cachecol,
- * óculos redondos e a lanterna do museu (a luz que espanta o Ruído). viewBox 0 0 200 260.
- */
 export function DesenhoNico({ uid }: { uid: string }) {
   return (
     <G>

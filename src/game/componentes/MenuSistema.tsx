@@ -19,7 +19,6 @@ const Contexto = createContext<ValorMenu | null>(null);
 
 type Aberto = 'nenhum' | 'pausa' | 'configuracoes';
 
-/** Menus que podem abrir de qualquer tela: pausa e configurações. */
 export function MenuSistemaProvider({ children }: { children: ReactNode }) {
   const [aberto, setAberto] = useState<Aberto>('nenhum');
   const [voltarParaPausa, setVoltarParaPausa] = useState(false);

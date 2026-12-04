@@ -9,6 +9,7 @@ import { narracao } from '../services/narracao';
 export type VelocidadeTexto = 'lenta' | 'normal' | 'rapida' | 'instantanea';
 export type TamanhoTexto = 'normal' | 'grande';
 
+// configurações do jogador (idioma, texto, som e acessibilidade)
 export interface Configuracoes {
   readonly idioma: Idioma;
   readonly legendas: boolean;
@@ -31,7 +32,6 @@ export const CONFIGURACOES_PADRAO: Configuracoes = {
   reduzirAnimacoes: false,
 };
 
-/** Milissegundos por letra no efeito de máquina de escrever. */
 export const MS_POR_LETRA: Readonly<Record<VelocidadeTexto, number>> = {
   lenta: 45,
   normal: 24,
@@ -43,9 +43,7 @@ interface ValorConfiguracoes {
   readonly config: Configuracoes;
   readonly textos: Textos;
   readonly historia: Historia;
-  /** O sistema operacional pede menos movimento: suaviza só tremores e clarões. */
   readonly sistemaReduzMovimento: boolean;
-  /** Multiplicador de fonte conforme o tamanho de texto escolhido. */
   readonly escala: number;
   readonly carregado: boolean;
   alterar<K extends keyof Configuracoes>(chave: K, valor: Configuracoes[K]): void;
@@ -53,10 +51,8 @@ interface ValorConfiguracoes {
 
 const Contexto = createContext<ValorConfiguracoes | null>(null);
 
-/** Versão do formato salvo. Na 1, narração e animações seguiam o padrão antigo (não eram escolha do jogador). */
 const VERSAO = 2;
 
-/** Aceita só valores válidos vindos do armazenamento local. */
 function normalizar(salvo: unknown): Configuracoes {
   const bruto = (typeof salvo === 'object' && salvo !== null ? salvo : {}) as Partial<Record<keyof Configuracoes | 'versao', unknown>>;
   const s = bruto.versao === VERSAO ? bruto : { ...bruto, narracao: undefined, reduzirAnimacoes: undefined };

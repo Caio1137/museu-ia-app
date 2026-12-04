@@ -1,13 +1,7 @@
 import { Circle, ClipPath, Defs, Ellipse, G, Line, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
-/** Faixas horizontais (de 26 px) que somem com a memória corrompida, na ordem em que voltam. */
 const FAIXAS_FALTANDO = [3, 6, 1, 8, 4];
 
-/**
- * IAra, a guia holográfica. Inspirada na Iara do folclore brasileiro: os cabelos fluem como
- * água feita de dados. `estagio` vai de 0 (memória apagada, cheia de falhas) a 5 (completa).
- * viewBox 0 0 200 260.
- */
 export function DesenhoIAra({ uid, estagio }: { uid: string; estagio: number }) {
   const nivel = Math.max(0, Math.min(5, Math.round(estagio)));
   const faltando = FAIXAS_FALTANDO.slice(0, 5 - nivel);

@@ -1,7 +1,3 @@
-/**
- * Testes das classes de desafio. Mostram o polimorfismo: a mesma chamada `avaliar`
- * se comporta de acordo com o tipo concreto do desafio.
- */
 import { criarDesafio } from '../models/DesafioFactory';
 import { DesafioOrdenacao } from '../models/DesafioOrdenacao';
 import { DesafioQuiz } from '../models/DesafioQuiz';

@@ -7,11 +7,7 @@ import type {
   Periodo,
 } from '../models/tipos';
 
-/**
- * Confere o eras.json quando o app abre. Se alguém do grupo editar o conteúdo e quebrar
- * o formato (pergunta sem resposta certa, id repetido, era fora de ordem), o erro aparece
- * com uma mensagem clara em vez de um bug escondido no meio do jogo.
- */
+// confere o JSON das eras e aponta o campo com erro
 export function validarConteudo(dados: unknown): ConteudoMuseu {
   const raiz = objeto(dados, 'conteúdo');
   const eras = lista(raiz.eras, 'eras').map((e, i) => validarEra(e, `eras[${i}]`));

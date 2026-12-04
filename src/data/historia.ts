@@ -1,7 +1,6 @@
 import type { Idioma } from '../i18n/textos';
 import type { Periodo } from '../models/tipos';
 
-/** Quem pode falar na história. */
 export type FalanteId = 'narrador' | 'nico' | 'iara' | 'ruido' | 'bento' | 'valvula' | 'patinha' | 'byte' | 'lumen';
 
 export type GuardiaoId = 'bento' | 'valvula' | 'patinha' | 'byte' | 'lumen';
@@ -11,7 +10,6 @@ export interface Linha {
   readonly texto: string;
 }
 
-/** Cenas ilustradas usadas no prólogo e no epílogo. */
 export type CenaHistoria = 'tempestade' | 'apagao' | 'encontro' | 'ruido' | 'portais' | 'nucleo' | 'amanhecer';
 
 export interface PainelHistoria {
@@ -25,9 +23,7 @@ export interface RoteiroEra {
   readonly pronto: readonly Linha[];
   readonly vitoria: readonly Linha[];
   readonly parcial: readonly Linha[];
-  /** O que a IAra diz quando recupera o fragmento desta era, já com a "voz" da era seguinte. */
   readonly vozIAra: string;
-  /** Como o guardião oferece a dica no duelo. */
   readonly ajuda: string;
 }
 

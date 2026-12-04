@@ -7,7 +7,6 @@ import { useConfiguracoes } from '../../configuracoes/ConfiguracoesContext';
 import type { Ficha, Periodo } from '../../models/tipos';
 import { corDaEra, cores, espaco, fontes } from '../../theme/tema';
 
-/** Cartão de memória recuperada: a ficha do museu com texto, eixos e fonte. */
 export function ModalArtefato({ ficha, periodo, aoFechar }: { ficha: Ficha | null; periodo: Periodo; aoFechar: () => void }) {
   const { textos, escala } = useConfiguracoes();
   const cor = corDaEra[periodo].principal;

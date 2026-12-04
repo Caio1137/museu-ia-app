@@ -3,7 +3,7 @@ import { calcularPontuacaoParcial, PONTOS_POR_ACERTO } from '../utils/pontuacao'
 import { Desafio } from './Desafio';
 import type { DefinicaoOrdenacao, ItemLinhaDoTempo, Resultado } from './tipos';
 
-/** Desafio final: colocar os marcos da IA em ordem cronológica. */
+// desafio do Núcleo: colocar os fragmentos da linha do tempo na ordem certa
 export class DesafioOrdenacao extends Desafio<readonly string[]> {
   private readonly itens: readonly ItemLinhaDoTempo[];
 
@@ -20,7 +20,6 @@ export class DesafioOrdenacao extends Desafio<readonly string[]> {
     return this.itens.length;
   }
 
-  /** O desafio inteiro vale 100 pontos, não 100 por carta (sobrescreve a regra da classe base). */
   override pontuacaoMaxima(): number {
     return PONTOS_POR_ACERTO;
   }
@@ -29,7 +28,6 @@ export class DesafioOrdenacao extends Desafio<readonly string[]> {
     return [...this.itens].sort((a, b) => a.ano - b.ano);
   }
 
-  /** Cartas embaralhadas; garante que não comecem já na ordem certa. */
   cartasEmbaralhadas(semente: number): readonly ItemLinhaDoTempo[] {
     const embaralhadas = embaralhar(this.itens, semente);
     const certa = this.ordemCorreta();

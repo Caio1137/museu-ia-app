@@ -1,7 +1,3 @@
-/**
- * Textos da interface em cada idioma. O tipo `Textos` vem da versão em português,
- * então o TypeScript acusa erro se faltar qualquer chave na versão em inglês.
- */
 export type Idioma = 'pt' | 'en';
 
 const pt = {
