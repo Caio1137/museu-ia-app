@@ -274,7 +274,7 @@ const estilos = StyleSheet.create({
   blocoSeletor: { gap: espaco.sm },
   opcoes: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
   opcao: {
-    minHeight: 42,
+    minHeight: ALVO_TOQUE_MINIMO,
     paddingHorizontal: espaco.lg,
     justifyContent: 'center',
     borderRadius: raio.sm,
